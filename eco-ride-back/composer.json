@@ -1,0 +1,15 @@
+{
+    "name": "zak/eco-ride-back",
+    "autoload": {
+        "psr-4": {
+            "Zak\\EcoRideBack\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "djedje",
+            "email": "zakodjedje@gmail.com"
+        }
+    ],
+    "require": {}
+}

@@ -1,0 +1,106 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="scss/main.css">
+   <title>Document</title>
+</head>
+<body class="background">
+    
+
+    <header>
+        <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+            <div class="container-fluid">
+              <a class="navbar-brand" href="/">EcoRide</a>
+              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+              </button>
+              <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="/covoiturage">Covoiturage</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link active" href="/account">Véhicule</a>
+                  </li>
+       
+                  <li class="nav-item">
+                    <a class="nav-link active" href="/finTrajet" >Trajet</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link active" href="/mesCovoits" >Mes covoit</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link active"href="#">Nous contacter</a>
+                  </li>
+                  
+<li class="nav-item" id="user-info" data-show="connected" style="display: none;">
+  <span class="nav-link" id="username-display"></span>
+</li>
+
+<a href="/admin"    data-back="admin-only">Espace Admin</a>
+<a href="/employer" data-back="employer-only">Espace Employeur</a>
+
+
+                <li class="nav-item" id="login-link" data-show="disconnected" style="display: none;">
+  <a class="nav-link" href="/signin">Connexion</a>
+</li>
+
+     <li class="nav-item" data-show="connected">
+  <button id="signout-btn">Déconnexion</button>
+</li>
+
+
+                </ul>
+            
+              </div>
+            </div>
+
+
+
+          </nav>
+    </header>
+        <main id="main-page">
+        <!-- contenu de page-->
+        </main>
+    <footer class="bg-dark text-center text-white footer" > 
+    <div class="row ">
+        <div class= "col-6">
+            Contact <br>
+            Ecoride@gmail.com <br>
+            tel : 01 02 03 04 05
+        </div>
+
+        <div class="col-6">
+            Nos mentions legal
+        </div>
+    </div>
+    </footer>
+    
+
+<script src="js/auth/script.js"></script>
+<script type ="module"src="/js/auth/covoiturage.js"></script>
+<script src="js/auth/detailCovoit.js"></script>
+<script type="module" src="js/auth/addCar.js"></script>
+<script src="js/auth/buttonDetail.js"></script>
+<script type="module"src="js/auth/add-trip.js"></script>
+<script type="module" src="Router/router.js"></script>
+<script type="module"src="js/auth/account.js"></script>
+<script src="/js/auth/employer.js" defer></script>
+<script src="/js/auth/admin.js" defer></script>
+<script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", toggleBackUI);
+</script>
+
+
+
+
+</body>
+</html>

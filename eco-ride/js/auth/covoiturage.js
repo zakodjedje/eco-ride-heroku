@@ -1,0 +1,132 @@
+export function initCovoiturage() {
+  console.log("✅ JS covoiturage initialisé");
+
+  const form = document.getElementById("form-covoiturage");
+  const msg  = document.getElementById("covoit-msg");
+
+  if (!form) {
+    console.error("❌ Formulaire non trouvé !");
+    return;
+  }
+
+  // --- RECHERCHE (corrigée) ---
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const depart = document.getElementById("PseudoInput").value.trim();
+    const arrivee = document.getElementById("arrivéInput").value.trim();
+    const date = document.getElementById("dateInput").value;
+    const roleSel = document.getElementById("role").value;     // "user" ou "driver"
+    const filterType = document.getElementById("filterType").value;
+
+    // ✅ mappe "user" -> "rider" (le back attend rider/driver)
+    const role = roleSel === "driver" ? "driver" : "rider";
+
+    if (!depart || !arrivee || !date) {
+      if (msg) msg.textContent = "❌ Remplis départ, arrivée et date.";
+      return;
+    }
+
+    if (msg) msg.textContent = "🔎 Recherche en cours…";
+
+    try {
+      const res = await fetch("http://localhost:8000/search-covoiturage.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ depart, arrivee, date, role, filterType })
+      });
+
+      const data = await res.json();
+
+      if (data.notConnected) {
+  window.location.href = data.redirect || "/signin";
+  return;
+}
+      console.log("📦 Réponse du serveur :", data);
+      
+
+
+      
+
+
+      if (!data.success) {
+        // ❌ aucun résultat / message d’erreur back
+        if (msg) msg.textContent = data.message || "❌ Aucun chauffeur disponible pour ce trajet.";
+        return;
+      }
+
+      // ✅ on affiche le nombre réel retourné par le back (pas de succès en dur)
+      const items = Array.isArray(data.items) ? data.items : [];
+      if (items.length === 0) {
+        if (msg) msg.textContent = "❌ Aucun chauffeur disponible pour ce trajet.";
+        return;
+      }
+
+      if (msg) msg.textContent = `✅ ${items.length} offre(s) chauffeur trouvée(s).`;
+      // (option) tu peux rediriger ici SEULEMENT si items.length > 0 :
+      // window.location.href = "selectcovoit";
+
+    } catch (err) {
+      console.error("❌ Erreur fetch :", err);
+      if (msg) msg.textContent = "❌ Erreur serveur.";
+    }
+  });
+
+  // --- PUBLICATION DEMANDE RIDER ---
+  const btnPublish = document.getElementById("btn-publier-demande");
+  if (btnPublish) {
+    btnPublish.addEventListener("click", async () => {
+      const depart = document.getElementById("PseudoInput").value.trim();
+      const arrivee = document.getElementById("arrivéInput").value.trim();
+      const date = document.getElementById("dateInput").value; // yyyy-mm-dd
+      const timeEl = document.getElementById("timeInput");
+      const time = timeEl ? timeEl.value : "";                 // HH:MM
+      const dateHeure = makeDateHeure(date, time);             // "YYYY-MM-DD HH:MM:00"
+
+      if (!depart || !arrivee || !dateHeure) {
+        if (msg) msg.textContent = "❌ Remplis départ, arrivée, date et heure.";
+        return;
+      }
+
+      if (msg) msg.textContent = "Envoi…";
+
+      try {
+        const fd = new FormData();
+        fd.append("role", "rider");
+        fd.append("depart", depart);
+        fd.append("arrivee", arrivee);
+        fd.append("date-heure", dateHeure);
+
+        const res = await fetch("http://localhost:8000/add-trip.php", {
+          method: "POST",
+          credentials: "include",
+          body: fd
+        });
+        const data = await res.json();
+
+
+        if (data.notConnected) {
+  window.location.href = data.redirect || "/signin"; 
+  return;}
+
+
+        if (!data.success) {
+          if (msg) msg.textContent = "❌ " + (data.message || data.error || "Erreur");
+          return;
+        }
+
+        if (msg) msg.textContent = "✅ Demande publiée (trip_id " + (data.trip_id || "?") + ")";
+        form.reset();
+      } catch (err) {
+        console.error(err);
+        if (msg) msg.textContent = "❌ Erreur réseau";
+      }
+    });
+  }
+
+  function makeDateHeure(date, time) {
+    if (!date || !time) return "";
+    return `${date} ${time}:00`;
+  }
+}

@@ -1,0 +1,59 @@
+<h1 class="text-center">Covoiturage</h1>
+
+<div class="container">
+  <div class="mb-3">
+    <label for="filterType" class="form-label">Filtrer par</label>
+    <select id="filterType" class="form-select">
+      <option value="all">Tous</option>
+      <option value="price">Prix &lt;= 15€</option>
+      <option value="note">Note &gt;= 8</option>
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label for="role" class="form-label">Rôle</label>
+    <select id="role" class="form-select">
+      <option value="user">User</option>
+      
+    </select>
+  </div>
+</div>
+<br>
+
+<div class="container">
+  <form id="form-covoiturage">
+    <div class="mb-3">
+      <label for="PseudoInput" class="form-label">Départ</label>
+      <input type="text" class="form-control" id="PseudoInput" placeholder="Lieu de départ">
+    </div>
+
+    <div class="mb-3">
+      <label for="arrivéInput" class="form-label">Arrivée</label>
+      <input type="text" class="form-control" id="arrivéInput" placeholder="Lieu d'arrivée">
+    </div>
+
+    <div class="mb-3">
+      <label for="dateInput" class="form-label">Date</label>
+      <input type="date" class="form-control" id="dateInput">
+    </div>
+
+    <!-- NOUVEAU : l'heure pour constituer 'date-heure' -->
+    <div class="mb-3">
+      <label for="timeInput" class="form-label">Heure</label>
+      <input type="time" class="form-control" id="timeInput">
+    </div>
+
+    <div class="text-center d-flex gap-2 justify-content-center">
+      <button type="submit" class="btn btn-primary">Rechercher</button>
+
+      <!-- NOUVEAU : publier une demande rider -->
+      <button type="button" id="btn-publier-demande" class="btn btn-success">
+        Publier ma demande
+      </button>
+    </div>
+    <br>
+  </form>
+
+  <!-- (optionnel) zone de message -->
+  <p id="covoit-msg" class="text-center text-muted"></p>
+</div>

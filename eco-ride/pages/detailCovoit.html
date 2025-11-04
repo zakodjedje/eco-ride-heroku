@@ -1,0 +1,61 @@
+<h1 class="text-center">Details</h1>
+<div class="text-center">
+<h5 >Adam</h5>
+
+        <div class="shadow-none p-3 mb-5 bg-body-tertiary rounded">
+            <p class="card-text">Note : 7/10 <i class="bi bi-star"></i></p>
+        </div>
+        <div class="shadow-sm p-3 mb-5 bg-body-tertiary rounded">
+            <p class="card-text">Prix : 13<i class="bi bi-currency-euro"></i> <i class="bi bi-cash-coin"></i></p>
+        </div>
+        <div class="shadow p-3 mb-5 bg-body-tertiary rounded">
+            <p class="card-text">Place restante : 1 <i class="bi bi-car-front-fill"></i></p>
+        </div>
+
+        <div class="shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+            <p class="card-text">Départ : 13h <i class="bi bi-calendar-check"></i></p>
+        </div>
+        <div class="shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+            <p class="card-text">Arrivé : 18h <i class="bi bi-calendar-check-fill"></i></p>
+        </div>
+        <div class="shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+            <p class="card-text">Ecologie <i class="bi bi-check-circle"></i></p>
+        </div>
+        <!-- suppose que tu as la ref du trajet dans une variable JS tripRef -->
+        
+        <div class="shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+            <h6>préférence :</h6>
+            <p>non fumeur</p>
+            <p> animaux autorisé</p>
+        </div>
+        <div class="shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+    <p class="card-text" id="carName">Chargement de la voiture...</p>
+</div>
+<div><a class="btn btn-outline-primary"
+               href="/avis-list?ref=170N">Voir les avis</a>
+        </div>
+        <br>
+
+      <button type="button" class="btn btn-primary"data-bs-toggle="modal" data-bs-target="#creditvalidé" >participer</button >
+       
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="creditvalidé" tabindex="-1" aria-labelledby="creditvalidélLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="creditvalidélLabel">covoiturage</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        La validation entrainera l'utilisation de 20 crédit
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">fermer</button>
+        <button type="button" id ="btnValidateCredit"class="btn btn-primary">valider</button>
+      </div>
+    </div>
+  </div>
+</div>

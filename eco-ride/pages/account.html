@@ -1,0 +1,153 @@
+<h1 class="text-center">Mon compte</h1>
+
+<!-- Choix entre Passager et Chauffeur -->
+<h5>Rôle</h5>
+<div class="form-check">
+    <input class="form-check-input" type="radio" name="role" id="passager">
+    <label class="form-check-label" for="passager">
+      Passager
+    </label>
+</div>
+<div class="form-check">
+    <input class="form-check-input" type="radio" name="role" id="chauffeur" checked>
+    <label class="form-check-label" for="chauffeur">
+      Chauffeur
+    </label>
+</div>
+<br>
+  <form id="form-ajout-car">
+    <div class="mb-3 mt-7">
+    <label for="basic-url" class="form-label">Ajout véhicule</label>
+  <div class="input-group input-group-sm mb-3">
+    <span class="input-group-text" id="inputGroup-sizing-sm">date premiere immatriculation</span>
+    <input type="date" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm">
+  </div>
+    <select class="form-select form-select-sm" name="nombrePlace" id="nombrePlace-car" aria-label="Small select example">
+        <option value="" disabled selected>Nombre de place disponible</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+      </select>
+     
+<br>
+    <div class="input-group">
+      <span class="input-group-text" id="basic-addon3">modèle</span>
+      <input type="text" class="form-control" name ="model"id="modele-car" aria-describedby="basic-addon3 basic-addon4">
+    </div>
+    <div class="input-group mb-3">
+      <span class="input-group-text">couleur</span>
+      <input type="text" class="form-control" name="color"id="couleur-car"placeholder="" aria-label="Username"> 
+    </div>
+    <div class="input-group mb-3">
+      <span class="input-group-text">marque</span>
+      <input type="text" class="form-control" name ="brand"id="marque-car"placeholder="" aria-label="Username"> 
+    </div>
+    <div class="input-group mb-3">
+      <span class="input-group-text">immatriculation</span>
+      <input type="text" class="form-control" name="immatriculation" id="immatriculation-car"placeholder="" aria-label="Username"> 
+    </div>
+    <button type="submit" class="btn btn-dark">ajouter le vehicule</button>
+  </div>
+</form>
+
+
+
+
+
+  <div class="list-group">
+    <br>
+    <h6>mes véhicules</h6>
+    <a href="#" class="list-group-item list-group-item-action active">renault capture</a>
+    <a href="#" class="list-group-item list-group-item-action">nissan juke</a>
+  </div>
+</div>
+      <br>
+      <br>
+      <div class="form-check">
+        <h6>préférence</h6>
+        <br>
+        <input class="form-check-input" type="radio" name="fumeur" id="radioDefault1">
+        <label class="form-check-label" for="radioDefault1">
+          fumeur autorisé
+        </label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="fumeur" id="radioDefault2" checked>
+        <label class="form-check-label" for="radioDefault2">
+          fumeur non autorisé
+        </label>   
+      </div>
+     <br>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="animaux" id="radioDefault1">
+        <label class="form-check-label" for="radioDefault1">
+          animaux autorisé
+        </label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="animaux" id="radioDefault2" checked>
+        <label class="form-check-label" for="radioDefault2">
+          animaux non autorisé
+        </label>
+      </div>
+      <br>
+    <h5>Démarrer une course ?</h5>
+<div class="container">
+  <form id="form-ajout-trip">
+    <div class="mb-3">
+      <label for="departInput" class="form-label">Départ</label>
+      <input type="text" class="form-control" name="depart" id="departInput" placeholder="Lieu de départ">
+      <input type="hidden" name="role" value="driver">
+
+    </div>
+
+    <div class="mb-3">
+      <label for="arriveeInput" class="form-label">Arrivée</label>
+      <input type="text" class="form-control" id="arriveeInput" name="arrivee" placeholder="Lieu d'arrivée">
+    </div>
+
+    <div class="mb-3">
+      <label for="dateInput" class="form-label">Date et Heure</label>
+      <input type="datetime-local" class="form-control" name="date-heure"id="dateInput">
+    </div>
+
+    <div class="mb-3">
+      <label for="prixInput" class="form-label">Prix</label>
+      <input type="number" class="form-control" name="prix"id="prixInput">
+    </div>
+
+    <div class="mb-3">
+      
+      <select id="trip-vehicle-select" name="vehicle_id" required>
+  <option value="">-- Sélectionner un véhicule --</option>
+</select>
+    </div>
+
+    <div class="text-center">
+      <button type="submit" class="btn btn-primary">Valider</button>
+    </div>
+  </form>
+</div>
+
+
+
+            
+       
+              <!-- Modal -->
+              <div class="modal fade" id="creditmoindeux" tabindex="-1" aria-labelledby="creditmoindeuxlLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h1 class="modal-title fs-5" id="creditmoindeuxlLabel">covoiturage</h1>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                      La validation entrainera l'utilisation de 2 crédit
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">fermer</button>
+                      <button type="button" class="btn btn-primary">valider</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
