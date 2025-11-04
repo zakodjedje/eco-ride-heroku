@@ -1,4 +1,6 @@
 <?php
-// Simple page de test pour Heroku
-echo "<h1>EcoRide déployé sur Heroku</h1>";
-echo "<p>Si tu vois cette page, ton app PHP tourne.</p>";
+// Fichier : index.php à la racine du projet (EcorideApp)
+
+// Redirige la racine "/" vers ton front dans /eco-ride/index.html
+header("Location: /eco-ride/index.html", true, 302);
+exit;
