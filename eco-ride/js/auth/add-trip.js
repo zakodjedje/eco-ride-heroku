@@ -4,7 +4,7 @@ console.log('🚀 Initialisation du module add-trip.js');
 export function loadUserVehicles() {
   console.log('📥 Chargement des véhicules utilisateur…');
 
-  fetch('http://localhost:8000/get-user-cars.php',{
+  fetch('${API_BASE}/get-user-cars.php',{
     credentials: 'include' //  envoie le cookie de session
   }
 
@@ -56,7 +56,7 @@ export function initAddTripForm() {
     event.preventDefault();
 
     const formData = new FormData(form);
-    fetch('http://localhost:8000/add-trip.php', {
+    fetch('${API_BASE}/add-trip.php', {
       method: 'POST',
       body: formData,
       credentials: 'include' 

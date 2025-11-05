@@ -1,6 +1,6 @@
 console.log("[course] JS chargé");
 
-const API = "http://localhost:8000";
+const API = "/eco-ride-back";
 
 function initCourse() {
   const box = document.getElementById("course-box");

@@ -5,7 +5,7 @@ function onAdmin() {
 }
 
 async function getSession() {
-  const r = await fetch("http://localhost:8000/session-user.php", { credentials: "include" });
+  const r = await fetch("${API_BASE}/session-user.php", { credentials: "include" });
   return r.json();
 }
 async function requireBackRoleOrRedirect(allowed = [], redirect = "/") {
@@ -46,7 +46,7 @@ async function loadUsers({ q = "", limit = 50, offset = 0 } = {}) {
   try {
     const params = new URLSearchParams({ limit, offset });
     if (q) params.set("q", q);
-    const r = await fetch(`http://localhost:8000/admin-users-list.php?${params.toString()}`, { credentials: "include" });
+    const r = await fetch(`${API_BASE}/admin-users-list.php?${params.toString()}`, { credentials: "include" });
     if (!r.ok) { box.textContent = `Erreur (${r.status})`; return; }
 
     const data = await r.json();
@@ -83,7 +83,7 @@ async function loadUsers({ q = "", limit = 50, offset = 0 } = {}) {
 
       btn.disabled = true;
       try {
-        const rr = await fetch("http://localhost:8000/admin-user-delete.php", {
+        const rr = await fetch("${API_BASE}/admin-user-delete.php", {
           method: "POST",
           credentials: "include",
           headers: { "Content-Type": "application/json" },

@@ -1,6 +1,6 @@
 // /js/auth/get-avis.js (D.A simplifiée)
 console.log("[avis] get-avis.js chargé");
-const API_BASE = "http://localhost:8000";
+const API_BASE = "/eco-ride-back";
 
 async function initAvis() {
   const elTripRef = document.getElementById("tripRef");

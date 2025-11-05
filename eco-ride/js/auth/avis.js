@@ -1,5 +1,5 @@
 // Config: adapte si ton back n'est pas sur ce host/port
-const API_BASE = "http://localhost:8000";
+const API_BASE = "/eco-ride-back";
 
 // Récupération des éléments du formulaire
 const elTripRef     = document.getElementById("tripRef");

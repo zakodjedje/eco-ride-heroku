@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  fetch(`http://localhost:8000/get-car.php?id=${carId}`)
+  fetch(`${API_BASE}/get-car.php?id=${carId}`)
 
     .then(response => response.json())
     .then(data => {

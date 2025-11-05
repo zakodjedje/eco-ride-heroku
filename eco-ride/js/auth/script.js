@@ -1,3 +1,4 @@
+const API_BASE = "/eco-ride-back";
 const tokenCookieName = "accesstoken";
 const roleCookieName = "role";
 
@@ -49,7 +50,7 @@ function isConnected() {
 
 // Déconnexion complète
 function logout() {
-  fetch("http://localhost:8000/logout.php", {
+  fetch("${API_BASE}/logout.php", {
     method: "POST",
     credentials: "include"
   })
@@ -125,7 +126,7 @@ function showAndHideElementsForRoles() {
 
 // Vérification de session PHP
 document.addEventListener("DOMContentLoaded", () => {
-  fetch("http://localhost:8000/session-user.php", {
+  fetch("${API_BASE}/session-user.php", {
     method: "GET",
     credentials: "include"
   })
@@ -171,7 +172,7 @@ document.addEventListener("DOMContentLoaded", () => {
   
    // 1) Récupère la session (utilisée partout)
 async function getSession() {
-  const res = await fetch("http://localhost:8000/session-user.php", { credentials: "include" });
+  const res = await fetch("${API_BASE}/session-user.php", { credentials: "include" });
   return res.json(); // {connected, user:{ back_role, ... }}
 }
 
