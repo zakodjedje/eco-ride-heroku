@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (signoutBtn) {
     signoutBtn.addEventListener("click", () => {
-      fetch("${API_BASE}/logout.php", {
+      fetch(`${API_BASE}/logout.php`, {
         method: "POST",
         credentials: "include"
       })

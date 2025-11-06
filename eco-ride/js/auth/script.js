@@ -50,7 +50,7 @@ function isConnected() {
 
 // Déconnexion complète
 function logout() {
-  fetch("${API_BASE}/logout.php", {
+  fetch(`${API_BASE}/logout.php`, {
     method: "POST",
     credentials: "include"
   })
@@ -126,7 +126,7 @@ function showAndHideElementsForRoles() {
 
 // Vérification de session PHP
 document.addEventListener("DOMContentLoaded", () => {
-  fetch("${API_BASE}/session-user.php", {
+  fetch(`${API_BASE}/session-user.php`, {
     method: "GET",
     credentials: "include"
   })
@@ -172,7 +172,7 @@ document.addEventListener("DOMContentLoaded", () => {
   
    // 1) Récupère la session (utilisée partout)
 async function getSession() {
-  const res = await fetch("${API_BASE}/session-user.php", { credentials: "include" });
+  const res = await fetch(`${API_BASE}/session-user.php`, { credentials: "include" });
   return res.json(); // {connected, user:{ back_role, ... }}
 }
 

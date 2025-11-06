@@ -22,7 +22,7 @@ function connexionForm(){
 
     // Envoi de la requête au back
   
-    fetch("${API_BASE}/verify-user.php", {
+    fetch(`${API_BASE}/verify-user.php`, {
       method: "POST",
       credentials: "include",
       headers: {

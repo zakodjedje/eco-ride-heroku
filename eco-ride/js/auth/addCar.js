@@ -17,7 +17,7 @@ export function initAddCarForm() {
     const formData = new FormData(form);
     try {
       // Ajuste le chemin selon la localisation de ton fichier PHP
-      const response = await fetch('${API_BASE}/add-car.php', {
+      const response = await fetch(`${API_BASE}/add-car.php`, {
         
         method: 'POST',
         body: formData,

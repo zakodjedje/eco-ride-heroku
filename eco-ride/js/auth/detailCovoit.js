@@ -6,7 +6,7 @@ document.addEventListener("click", function(e) {
     e.preventDefault();
 
 // On appel le fetch en indiquant l'url avec lequel on va communiquer
-    fetch("${API_BASE}/session-user.php", {
+    fetch(`${API_BASE}/session-user.php`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",

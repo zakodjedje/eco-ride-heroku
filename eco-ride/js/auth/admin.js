@@ -5,7 +5,7 @@ function onAdmin() {
 }
 
 async function getSession() {
-  const r = await fetch("${API_BASE}/session-user.php", { credentials: "include" });
+  const r = await fetch(`${API_BASE}/session-user.php`, { credentials: "include" });
   return r.json();
 }
 async function requireBackRoleOrRedirect(allowed = [], redirect = "/") {

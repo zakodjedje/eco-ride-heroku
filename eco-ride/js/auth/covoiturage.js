@@ -30,7 +30,7 @@ export function initCovoiturage() {
     if (msg) msg.textContent = "🔎 Recherche en cours…";
 
     try {
-      const res = await fetch("${API_BASE}/search-covoiturage.php", {
+      const res = await fetch(`${API_BASE}/search-covoiturage.php`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -98,7 +98,7 @@ export function initCovoiturage() {
         fd.append("arrivee", arrivee);
         fd.append("date-heure", dateHeure);
 
-        const res = await fetch("${API_BASE}/add-trip.php", {
+        const res = await fetch(`${API_BASE}/add-trip.php`, {
           method: "POST",
           credentials: "include",
           body: fd

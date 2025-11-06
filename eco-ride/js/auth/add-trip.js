@@ -4,7 +4,7 @@ console.log('🚀 Initialisation du module add-trip.js');
 export function loadUserVehicles() {
   console.log('📥 Chargement des véhicules utilisateur…');
 
-  fetch('${API_BASE}/get-user-cars.php',{
+  fetch(`${API_BASE}/get-user-cars.php`,{
     credentials: 'include' //  envoie le cookie de session
   }
 

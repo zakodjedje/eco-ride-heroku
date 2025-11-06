@@ -11,7 +11,7 @@ export function initAccountPage() {
   loadUserVehicles();
 
   // Charger et afficher les véhicules dans la section "mes véhicules"
-  fetch('http://localhost:8000/get-user-cars.php', {
+  fetch(`${API_BASE}/get-user-cars.php`, {
     credentials: 'include'
   })
     .then(response => response.json())

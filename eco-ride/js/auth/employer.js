@@ -8,7 +8,7 @@ function onEmployer() {
 
 // 2) Garde générique
 async function getSession() {
-  const r = await fetch("${API_BASE}/session-user.php", { credentials: "include" });
+  const r = await fetch(`${API_BASE}/session-user.php`, { credentials: "include" });
   return r.json();
 }
 async function requireBackRoleOrRedirect(allowed = [], redirect = "/") {
@@ -35,7 +35,7 @@ async function loadReviews() {
   if (!box) return; // au cas où l'HTML n'est pas là
   box.textContent = "Chargement…";
   try {
-    const r = await fetch("${API_BASE}/employer-avis-list.php?limit=100&offset=0", { credentials: "include" });
+    const r = await fetch(`${API_BASE}/employer-avis-list.php?limit=100&offset=0`, { credentials: "include" });
     if (!r.ok) { box.textContent = `Erreur (${r.status})`; return; }
     const data = await r.json();
     if (!data.ok) { box.textContent = "Erreur de chargement des avis."; return; }
@@ -75,7 +75,7 @@ async function loadReviews() {
       if (!confirm(`Supprimer l'avis #${id} ? Cette action est définitive.`)) return;
       btn.disabled = true;
       try {
-        const rr = await fetch("${API_BASE}/employer-avis-delete.php", {
+        const rr = await fetch(`${API_BASE}/employer-avis-delete.php`, {
           method: "POST",
           credentials: "include",
           headers: { "Content-Type": "application/json" },
