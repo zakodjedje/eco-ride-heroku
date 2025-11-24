@@ -16,12 +16,12 @@ async function safeFetchText(url) {
 // ---------------------------------------
 // Détection du préfixe front (Heroku = /eco-ride)
 // ---------------------------------------
-const FRONT_BASE = (() => {
-  const p = window.location.pathname;
-  // Si l'URL commence par /eco-ride/, on considère que tout le front est là
-  if (p.startsWith("/eco-ride/")) return "/eco-ride";
-  return ""; // sinon (local éventuel)
-})();
+// Si window.FRONT_BASE est donné par index.html, on l'utilise.
+// Sinon on tente de deviner à partir de l'URL actuelle.
+const FRONT_BASE = (typeof window.FRONT_BASE === "string")
+  ? window.FRONT_BASE
+  : (location.pathname.startsWith("/eco-ride/") ? "/eco-ride" : "");
+
 
 // ---------------------------------------
 // Normaliser le path SPA depuis l'URL réelle
