@@ -1,10 +1,16 @@
 import Route from "./Route.js";
 import { allRoutes, websiteName } from "./allRoutes.js";
 
-// ---------------------------------------
-// DEBUG + helper
-// ---------------------------------------
+// -----------------------------------------------------
+// DEBUG + helpers
+// -----------------------------------------------------
 window.__ROUTER_READY__ = true;
+
+// [AJOUT] Helper pour construire des URLs propres (évite //)
+function joinUrl(base, path) {
+  if (!base) return `/${path}`.replace(/\/{2,}/g, "/");
+  return `${base}/${path}`.replace(/\/{2,}/g, "/");
+}
 
 // Helper: fetch avec message d'erreur clair
 async function safeFetchText(url) {
@@ -13,62 +19,49 @@ async function safeFetchText(url) {
   return r.text();
 }
 
-// ---------------------------------------
-// Détection du préfixe front (Heroku = /eco-ride)
-// ---------------------------------------
-// Si window.FRONT_BASE est donné par index.html, on l'utilise.
-// Sinon on tente de deviner à partir de l'URL actuelle.
+// -----------------------------------------------------
+// [AJOUT] FRONT_BASE : on utilise d’abord la valeur fournie par index.html
+// sinon on déduit depuis l’URL
+// -----------------------------------------------------
 const FRONT_BASE = (typeof window.FRONT_BASE === "string")
   ? window.FRONT_BASE
   : (location.pathname.startsWith("/eco-ride/") ? "/eco-ride" : "");
 
-
-// ---------------------------------------
+// -----------------------------------------------------
 // Normaliser le path SPA depuis l'URL réelle
-// ex: "/eco-ride/index.html" -> "/"
-// ---------------------------------------
+// -----------------------------------------------------
 function getCurrentPath() {
-  let path = window.location.pathname; // ex: "/eco-ride/index.html"
+  let path = window.location.pathname;
 
   // Enlève le préfixe /eco-ride si présent
   if (FRONT_BASE && path.startsWith(FRONT_BASE)) {
-    path = path.slice(FRONT_BASE.length); // ex: "/index.html"
+    path = path.slice(FRONT_BASE.length);
   }
 
   // Cas page d'accueil
   if (path === "" || path === "/" || path === "/index.html") {
     path = "/";
   }
-
   return path; // ex: "/", "/signin", "/covoiturage", ...
 }
 
-// ---------------------------------------
 // Route 404 (fallback)
-// ---------------------------------------
 const route404 = new Route("404", "Page introuvable", "pages/404.html", []);
 
-// Cherche la route correspondant à une URL donnée (path SPA)
+// Cherche la route correspondant à une URL donnée
 const getRouteByUrl = (url) => {
   let currentRoute = null;
   allRoutes.forEach((element) => {
-    if (element.url == url) {
-      currentRoute = element;
-    }
+    if (element.url == url) currentRoute = element;
   });
-  // Si aucune route trouvée -> 404
-  if (currentRoute != null) {
-    return currentRoute;
-  } else {
-    return route404;
-  }
+  return currentRoute ?? route404;
 };
 
-// ---------------------------------------
+// -----------------------------------------------------
 // Charge le contenu d'une page (fragment + JS)
-// ---------------------------------------
+// -----------------------------------------------------
 const LoadContentPage = async () => {
-  const path = getCurrentPath();           // ⚠️ on utilise le path normalisé
+  const path = getCurrentPath();
   const actualRoute = getRouteByUrl(path);
   console.log("[ROUTER] path:", path, "→ route:", actualRoute);
 
@@ -77,7 +70,7 @@ const LoadContentPage = async () => {
   if (allRolessArray.length > 0) {
     if (allRolessArray.includes("disconnected")) {
       if (typeof isConnected === "function" && isConnected()) {
-        window.location.replace("/"); // "/" redirige vers /eco-ride/index.html via index.php
+        window.location.replace("/");
         return;
       }
     } else {
@@ -89,27 +82,32 @@ const LoadContentPage = async () => {
     }
   }
 
-  // URL complète du HTML à charger :
-  // FRONT_BASE = "/eco-ride" en prod -> "/eco-ride/pages/xxx.html"
-  // FRONT_BASE = "" en local -> "pages/xxx.html"
-  const htmlUrl = `${FRONT_BASE}/${actualRoute.pathHtml}`;
+  // [AJOUT] Construire l'URL du fragment en tenant compte du FRONT_BASE
+  const htmlUrl = joinUrl(FRONT_BASE, actualRoute.pathHtml);
   console.log("[ROUTER] htmlUrl:", htmlUrl);
 
-  // --- fetch sécurisé du fragment HTML ---
+  // [AJOUT] fetch sécurisé (affiche une bannière au lieu d'une page blanche)
   let html;
   try {
     html = await safeFetchText(htmlUrl);
   } catch (e) {
-    console.error("[ROUTER] HTML fetch fail:", e);
-    document.getElementById("main-page").innerHTML =
-      `<div style="padding:12px;border:1px solid #c00;background:#fee;color:#900">
-         Erreur de chargement du fragment :<br>
-         <code>${e.message}</code>
-       </div>`;
-    return; // stop → évite une page blanche
+    // petit fallback automatique si FRONT_BASE n’était pas fixé
+    const tryUrl = joinUrl("/eco-ride", actualRoute.pathHtml);
+    if (htmlUrl !== tryUrl) {
+      console.warn("[ROUTER] fallback htmlUrl:", tryUrl);
+      html = await safeFetchText(tryUrl);
+    } else {
+      console.error("[ROUTER] HTML fetch fail:", e);
+      document.getElementById("main-page").innerHTML =
+        `<div style="padding:12px;border:1px solid #c00;background:#fee;color:#900">
+           Erreur de chargement du fragment :<br>
+           <code>${e.message}</code>
+         </div>`;
+      return;
+    }
   }
 
-  // --- Injection propre : on enlève header/footer/wrappers parasites s'ils arrivent ---
+  // Injection propre (supprime <header>/<footer> parasites si jamais)
   const container = document.getElementById("main-page");
   const tmp = document.createElement("div");
   tmp.innerHTML = html.trim();
@@ -117,13 +115,13 @@ const LoadContentPage = async () => {
   container.innerHTML = "";
   container.append(...tmp.childNodes);
 
-  // --- Import dynamique du JS associé à la route (si présent) ---
+  // Chargement éventuel du JS associé à la route
   if (actualRoute.pathJS) {
-    const jsUrl = `${FRONT_BASE}/${actualRoute.pathJS}`;
-    console.log("[ROUTER] jsUrl:", jsUrl);
+    const primaryJsUrl = joinUrl(FRONT_BASE, actualRoute.pathJS);
+    console.log("[ROUTER] jsUrl:", primaryJsUrl);
 
     try {
-      const module = await import(jsUrl);
+      const module = await import(primaryJsUrl);
 
       if (actualRoute.url === "/covoiturage" &&
           typeof module.initCovoiturage === "function") {
@@ -145,52 +143,66 @@ const LoadContentPage = async () => {
           typeof module.initDetailCovoit === "function") {
         module.initDetailCovoit();
       }
-
     } catch (e) {
-      console.error("[ROUTER] import failed:", e);
-      container.insertAdjacentHTML(
-        "afterbegin",
-        `<div style="padding:12px;border:1px solid #c00;background:#fee;color:#900;margin-bottom:12px">
-           Erreur chargement du script de page.<br>
-           <code>${e.message}</code>
-         </div>`
-      );
+      // [AJOUT] fallback auto si FRONT_BASE manquant
+      const fallbackJsUrl = joinUrl("/eco-ride", actualRoute.pathJS);
+      if (primaryJsUrl !== fallbackJsUrl) {
+        console.warn("[ROUTER] fallback jsUrl:", fallbackJsUrl);
+        const module = await import(fallbackJsUrl);
+
+        if (actualRoute.url === "/covoiturage" &&
+            typeof module.initCovoiturage === "function") {
+          module.initCovoiturage();
+        }
+        if (actualRoute.url === "/account" &&
+            typeof module.initAccountPage === "function") {
+          module.initAccountPage();
+        }
+        if (actualRoute.url === "/signin" &&
+            typeof module.initSignin === "function") {
+          module.initSignin();
+        }
+        if (actualRoute.url === "/signup" &&
+            typeof module.initSignup === "function") {
+          module.initSignup();
+        }
+        if (actualRoute.url === "/detailCovoit" &&
+            typeof module.initDetailCovoit === "function") {
+          module.initDetailCovoit();
+        }
+      } else {
+        console.error("[ROUTER] import failed:", e);
+        container.insertAdjacentHTML(
+          "afterbegin",
+          `<div style="padding:12px;border:1px solid #c00;background:#fee;color:#900;margin-bottom:12px">
+             Erreur chargement du script de page.<br>
+             <code>${e.message}</code>
+           </div>`
+        );
+      }
     }
   }
 
-  // Changement du titre de l’onglet
+  // Titre onglet + UI
   document.title = actualRoute.title + " - " + websiteName;
-
-  // Afficher / masquer des éléments en fonction du rôle
   if (typeof showAndHideElementsForRoles === "function") {
     showAndHideElementsForRoles();
   }
 };
 
-// ---------------------------------------
-// Navigation SPA (liens <a> avec onclick="route(event)")
-// ---------------------------------------
+// Navigation SPA
 const routeEvent = (event) => {
   event = event || window.event;
   event.preventDefault();
 
-  // href réel du lien cliqué (ex: "/eco-ride/signin" ou "/signin")
   const href = event.target.getAttribute("href") || "/";
-  // href est un "path SPA" : "/", "/signin", "/covoiturage", etc.
   const spaPath = href;
-
-  // On construit l'URL réelle à afficher dans la barre du navigateur
-  const urlPath = FRONT_BASE + (spaPath === "/" ? "/" : spaPath);
+  const urlPath = (FRONT_BASE || "") + (spaPath === "/" ? "/" : spaPath);
   window.history.pushState({}, "", urlPath);
-
-  // Recharge le contenu en fonction du path SPA
   LoadContentPage();
 };
 
-// Retour arrière / avant dans l'historique
 window.onpopstate = LoadContentPage;
-
-// Fonction globale appelée dans le HTML : <a href="/signin" onclick="route(event)">
 window.route = routeEvent;
 
 // Premier chargement
