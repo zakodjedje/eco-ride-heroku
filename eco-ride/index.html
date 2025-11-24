@@ -17,57 +17,46 @@
     
 
     <header>
-        <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
-            <div class="container-fluid">
-              <a class="navbar-brand" href="/">EcoRide</a>
-              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-              </button>
-              <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                  <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="/covoiturage">Covoiturage</a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link active" href="/account">Véhicule</a>
-                  </li>
-       
-                  <li class="nav-item">
-                    <a class="nav-link active" href="/finTrajet" >Trajet</a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link active" href="/mesCovoits" >Mes covoit</a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link active"href="#">Nous contacter</a>
-                  </li>
-                  
-<li class="nav-item" id="user-info" data-show="connected" style="display: none;">
-  <span class="nav-link" id="username-display"></span>
-</li>
+  <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/">EcoRide</a>
 
-<a href="/admin"    data-back="admin-only">Espace Admin</a>
-<a href="/employer" data-back="employer-only">Espace Employeur</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#mainNav" aria-controls="mainNav"
+              aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center flex-wrap">
+          <li class="nav-item"><a class="nav-link" href="/covoiturage">Covoiturage</a></li>
+          <li class="nav-item"><a class="nav-link" href="/account">Véhicule</a></li>
+          <li class="nav-item"><a class="nav-link" href="/finTrajet">Trajet</a></li>
+          <li class="nav-item"><a class="nav-link" href="/mesCovoits">Mes covoits</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Nous contacter</a></li>
 
-                <li class="nav-item" id="login-link" data-show="disconnected" style="display: none;">
-  <a class="nav-link" href="/signin">Connexion</a>
-</li>
+          <li class="nav-item" id="user-info" data-show="connected" style="display:none;">
+            <span class="nav-link" id="username-display"></span>
+          </li>
+          <li class="nav-item" data-back="admin-only" style="display:none;">
+            <a class="nav-link" href="/admin">Espace Admin</a>
+          </li>
+          <li class="nav-item" data-back="employer-only" style="display:none;">
+            <a class="nav-link" href="/employer">Espace Employeur</a>
+          </li>
 
-     <li class="nav-item" data-show="connected">
-  <button id="signout-btn">Déconnexion</button>
-</li>
+          <li class="nav-item" id="login-link" data-show="disconnected" style="display:none;">
+            <a class="nav-link" href="/signin">Connexion</a>
+          </li>
+          <li class="nav-item" data-show="connected" style="display:none;">
+            <button id="signout-btn" class="btn btn-outline-light btn-sm ms-lg-2">Déconnexion</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
 
-
-                </ul>
-            
-              </div>
-            </div>
-
-
-
-          </nav>
-    </header>
         <main id="main-page">
         <!-- contenu de page-->
         </main>
