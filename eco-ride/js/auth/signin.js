@@ -1,4 +1,4 @@
-
+const API_BASE = window.API_BASE;
 function connexionForm(){
   const form = document.getElementById("form-connexion");
   if (!form) {
