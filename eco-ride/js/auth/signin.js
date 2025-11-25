@@ -1,4 +1,4 @@
-const API_BASE = "/eco-ride-back";
+
 function connexionForm(){
   const form = document.getElementById("form-connexion");
   if (!form) {
