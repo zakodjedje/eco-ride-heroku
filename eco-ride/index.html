@@ -1,122 +1,95 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-   <link rel="stylesheet" href="/eco-ride/SCSS/main.css">
-   <title>Document</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/eco-ride/SCSS/main.css" />
+  <title>Document</title>
 </head>
 <body class="background">
-    
+  <header>
+    <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="/">EcoRide</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
 
-    <header>
-        <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
-            <div class="container-fluid">
-              <a class="navbar-brand" href="/">EcoRide</a>
-              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-              </button>
-              <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                  <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="/covoiturage">Covoiturage</a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link active" href="/account">Véhicule</a>
-                  </li>
-       
-                  <li class="nav-item">
-                    <a class="nav-link active" href="/finTrajet" >Trajet</a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link active" href="/mesCovoits" >Mes covoit</a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link active"href="#">Nous contacter</a>
-                  </li>
-                  
-<li class="nav-item" id="user-info" data-show="connected" style="display: none;">
-  <span class="nav-link" id="username-display"></span>
-</li>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="/covoiturage">Covoiturage</a></li>
+            <li class="nav-item"><a class="nav-link active" href="/account">Véhicule</a></li>
+            <li class="nav-item"><a class="nav-link active" href="/finTrajet">Trajet</a></li>
+            <li class="nav-item"><a class="nav-link active" href="/mesCovoits">Mes covoit</a></li>
+            <li class="nav-item"><a class="nav-link active" href="#">Nous contacter</a></li>
 
-<a href="/admin"    data-back="admin-only">Espace Admin</a>
-<a href="/employer" data-back="employer-only">Espace Employeur</a>
+            <li class="nav-item" id="user-info" data-show="connected" style="display: none;">
+              <span class="nav-link" id="username-display"></span>
+            </li>
 
+            <a href="/admin"    data-back="admin-only">Espace Admin</a>
+            <a href="/employer" data-back="employer-only">Espace Employeur</a>
 
-               <li class="nav-item" id="login-link" data-show="disconnected" style="display: none;">
-  <a class="nav-link" href="/signin">Connexion</a>
-</li>
+            <li class="nav-item" id="login-link" data-show="disconnected" style="display: none;">
+              <a class="nav-link" href="/signin">Connexion</a>
+            </li>
 
-     <li class="nav-item" data-show="connected">
-  <button id="signout-btn">Déconnexion</button>
-</li>
-
-
-                </ul>
-            
-              </div>
-            </div>
-
-
-
-          </nav>
-    </header>
-        <main id="main-page">
-        <!-- contenu de page-->
-        </main>
-    <footer class="bg-dark text-center text-white footer" > 
-    <div class="row ">
-        <div class= "col-6">
-            Contact <br>
-            Ecoride@gmail.com <br>
-            tel : 01 02 03 04 05
+            <li class="nav-item" data-show="connected">
+              <button id="signout-btn">Déconnexion</button>
+            </li>
+          </ul>
         </div>
+      </div>
+    </nav>
+  </header>
 
-        <div class="col-6">
-            Nos mentions legal
-        </div>
+  <main id="main-page"><!-- contenu de page --></main>
+
+  <footer class="bg-dark text-center text-white footer">
+    <div class="row">
+      <div class="col-6">
+        Contact <br /> Ecoride@gmail.com <br /> tel : 01 02 03 04 05
+      </div>
+      <div class="col-6">Nos mentions legal</div>
     </div>
-    </footer>
-  
+  </footer>
 
+  <!-- ================== CONFIG ================== -->
+  <!-- [AJOUT] Config inline : doit être AVANT le router -->
+  <script>
+  (function () {
+    const IS_LOCAL = ["localhost","127.0.0.1"].includes(location.hostname);
+    // Front (dossier du SPA)
+    window.FRONT_BASE = "/eco-ride";
+    // API (endpoints PHP)
+    window.API_BASE   = IS_LOCAL ? "http://localhost:8000" : "/eco-ride-back";
+    console.log("[config-inline] FRONT_BASE:", window.FRONT_BASE, "API_BASE:", window.API_BASE);
+  })();
+  </script>
 
-<!-- CONFIG INLINE : doit être AVANT le router -->
-<script>
-(function () {
-  const IS_LOCAL = ["localhost","127.0.0.1"].includes(location.hostname);
-  // Front (dossier du SPA)
-  window.FRONT_BASE = "/eco-ride";
-  // API (endpoints PHP)
-  window.API_BASE   = IS_LOCAL ? "http://localhost:8000" : "/eco-ride-back";
-  console.log("[config-inline] FRONT_BASE:", window.FRONT_BASE, "API_BASE:", window.API_BASE);
-})();
-</script>
+  <!-- ================== SCRIPTS ================== -->
+  <!-- helpers globaux -->
+  <script src="/eco-ride/js/auth/script.js" defer></script>
 
-<!-- helpers globaux -->
-<script src="/eco-ride/js/auth/script.js" defer></script>
+  <!-- [SUPPR] (doublon inutile) <script>window.FRONT_BASE = '/eco-ride';</script> -->
 
-<!-- routeur (module) -->
-<script>window.FRONT_BASE = '/eco-ride';</script>
-<script type="module" src="/eco-ride/Router/router.js"></script>
+  <!-- routeur (module) -->
+  <script type="module" src="/eco-ride/Router/router.js"></script>
 
-<!-- Bootstrap (CDN) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-        crossorigin="anonymous"></script>
+  <!-- Bootstrap (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          crossorigin="anonymous"></script>
 
-<script>
-  document.addEventListener("DOMContentLoaded", toggleBackUI);
-</script>
-
-
-
-
-
+  <script>
+    document.addEventListener("DOMContentLoaded", toggleBackUI);
+  </script>
 </body>
 </html>
