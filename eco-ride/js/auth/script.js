@@ -1,4 +1,4 @@
-
+const API_BASE = "/eco-ride-back";
 const tokenCookieName = "accesstoken";
 const roleCookieName = "role";
 
