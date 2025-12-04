@@ -1,18 +1,11 @@
 <?php
+session_set_cookie_params(['path'=>'/','secure'=>!empty($_SERVER['HTTPS']),'httponly'=>true,'samesite'=>'Lax']);
 session_start();
-
-// Vider la session
 $_SESSION = [];
-
-// Supprimer le cookie 
-setcookie(session_name(), '', time() - 3600, "/");
-
-// Détruire la session
+if (ini_get('session.use_cookies')) {
+  $p = session_get_cookie_params();
+  setcookie(session_name(), '', time()-3600, $p['path'], $p['domain']??'', $p['secure'], $p['httponly']);
+}
 session_destroy();
-
-header("Access-Control-Allow-Origin: http://localhost:8001");
-header("Access-Control-Allow-Credentials: true");
-header("Content-Type: application/json");
-header("Access-Control-Allow-Methods: POST, OPTIONS");
-header("Access-Control-Allow-Headers: Content-Type");
-echo json_encode(["success" => true]);
+header('Content-Type: application/json; charset=utf-8');
+echo json_encode(['success'=>true]);
