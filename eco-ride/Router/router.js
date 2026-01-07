@@ -60,9 +60,13 @@ const LoadContentPage = async () => {
   }
 
   // Récupération du contenu HTML de la route
-  const html = await fetch(actualRoute.pathHtml).then((data) => data.text());
+ const htmlText = await fetch(actualRoute.pathHtml).then(r => r.text());
+const doc = new DOMParser().parseFromString(htmlText, "text/html");
 
-  document.getElementById("main-page").innerHTML = html;
+// on prend le <main> si présent, sinon le body
+const content = doc.querySelector("main")?.innerHTML ?? doc.body.innerHTML;
+
+document.getElementById("main-page").innerHTML = content;
 
   if (actualRoute.pathJS) {
     import(actualRoute.pathJS).then((module) => {
