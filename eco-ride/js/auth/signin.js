@@ -1,3 +1,4 @@
+
 // Aliases config (venues du script inline dans index.html)
 const API_BASE   = window.API_BASE;
 const FRONT_BASE = window.FRONT_BASE;

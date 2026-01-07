@@ -1,6 +1,6 @@
 console.log("[course] JS chargé");
 
-const API = "/eco-ride-back";
+const API_BASE = "/eco-ride-back";
 
 function initCourse() {
   const box = document.getElementById("course-box");
@@ -14,7 +14,7 @@ function initCourse() {
 async function loadCurrentCourse(box) {
   box.innerHTML = "Chargement…";
   try {
-    const r = await fetch(`${API}/get-my-reservations.php`, { credentials: "include" });
+    const r = await fetch(`${API_BASE}/get-my-reservations.php`, { credentials: "include" });
     const data = await r.json();
     console.log("[course] data:", data);
 
@@ -41,7 +41,7 @@ async function loadCurrentCourse(box) {
     `;
 
     document.getElementById("btn-complete").addEventListener("click", async () => {
-      const res = await fetch(`${API}/complete-reservation.php`, {
+      const res = await fetch(`${API_BASE}/complete-reservation.php`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",

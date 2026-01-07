@@ -1,4 +1,4 @@
-const API_BACK = "/eco-ride-back";
+const API_BACK = "http://localhost:8000";
 let tripRef = null;
 
 const $ = s => document.querySelector(s);

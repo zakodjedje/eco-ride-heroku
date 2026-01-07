@@ -1,43 +1,71 @@
 <?php
 session_start();
-header("Content-Type: application/json; charset=utf-8");
-
-// CORS souple (local + prod)
-if (!empty($_SERVER['HTTP_ORIGIN'])) {
-  header("Access-Control-Allow-Origin: " . $_SERVER['HTTP_ORIGIN']);
-  header("Vary: Origin");
-}
+header("Access-Control-Allow-Origin: http://localhost:8001");
 header("Access-Control-Allow-Credentials: true");
-header("Access-Control-Allow-Headers: Content-Type");
 header("Access-Control-Allow-Methods: POST, OPTIONS");
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') { http_response_code(204); exit; }
+header("Access-Control-Allow-Headers: Content-Type");
+header("Content-Type: application/json");
+header('Content-Type: application/json');
 
-$in = json_decode(file_get_contents('php://input'), true) ?: [];
-$depart     = trim($in['depart'] ?? '');
-$arrivee    = trim($in['arrivee'] ?? '');
-$date       = trim($in['date'] ?? '');
-$role       = $in['role'] ?? 'rider';
-$filterType = $in['filterType'] ?? 'all';
 
-if ($depart === '' || $arrivee === '' || $date === '') {
-  echo json_encode(['success'=>false,'message'=>'Paramètres manquants']); exit;
+// --- Session requise ---
+$sessionUserId = $_SESSION['user_id'] ?? ($_SESSION['user']['id'] ?? null);
+if (!$sessionUserId) {
+  echo json_encode([
+    'success'      => false,
+    'notConnected' => true,
+    'redirect'     => 'http://localhost:8001/signin'
+  ]);
+  exit;
 }
+$userId = (int)$sessionUserId;
 
-// TODO: brancher ta base. Pour tester on renvoie du fake.
-$fake = [
-  [
-    'id'=> 101, 'depart'=> $depart, 'arrivee'=> $arrivee,
-    'depart_at'=> $date . " 08:30:00", 'price_eur'=> 12,
-    'driver_username'=> 'alice', 'driver_note'=> 9
-  ],
-  [
-    'id'=> 102, 'depart'=> $depart, 'arrivee'=> $arrivee,
-    'depart_at'=> $date . " 15:00:00", 'price_eur'=> 16,
-    'driver_username'=> 'bob', 'driver_note'=> 7
-  ],
-];
+require_once "connexion.php";
 
-if ($filterType === 'price')  $fake = array_values(array_filter($fake, fn($x) => ($x['price_eur'] ?? 999) <= 15));
-if ($filterType === 'note')   $fake = array_values(array_filter($fake, fn($x) => ($x['driver_note'] ?? 0) >= 8));
+$data = json_decode(file_get_contents("php://input"), true);
 
-echo json_encode(['success'=>true, 'items'=>$fake]);
+$depart = trim($data["depart"]);
+$arrivee = trim($data["arrivee"]);
+$date = trim($data["date"]);
+$role = trim($data["role"]);
+$filterType = trim($data["filterType"]);
+
+
+
+
+try {
+    $sql = "
+        SELECT t.id AS trip_id, t.depart, t.arrivee, t.date_heure, t.prix,
+               u.id AS user_id, u.username, u.email, u.role
+        FROM trip t
+        JOIN user u ON t.user_id = u.id
+        WHERE t.depart LIKE :depart
+          AND t.arrivee LIKE :arrivee
+          AND DATE(t.date_heure) = :date
+    ";
+
+    
+    if ($filterType === "prix") {
+        $sql .= " ORDER BY t.prix ASC";
+    } elseif ($filterType === "note") {
+       
+        $sql .= " ORDER BY u.note DESC";
+    }
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([
+        ":depart" => "%$depart%",
+        ":arrivee" => "%$arrivee%",
+        ":date" => $date
+    ]);
+
+    $trips = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    echo json_encode(["success" => true, "trips" => $trips]);
+} catch (PDOException $e) {
+    echo json_encode([
+        "success" => false,
+        "message" => "Erreur DB",
+        "error" => $e->getMessage()
+    ]);
+}

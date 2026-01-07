@@ -83,7 +83,7 @@ async function loadUsers({ q = "", limit = 50, offset = 0 } = {}) {
 
       btn.disabled = true;
       try {
-        const rr = await fetch("${API_BASE}/admin-user-delete.php", {
+        const rr = await fetch(`${API_BASE}/admin-user-delete.php`, {
           method: "POST",
           credentials: "include",
           headers: { "Content-Type": "application/json" },
