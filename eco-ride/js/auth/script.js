@@ -216,3 +216,4 @@ async function toggleBackUI() {
     console.error("toggleBackUI error:", e);
   }
 }
+window.toggleBackUI = toggleBackUI;
