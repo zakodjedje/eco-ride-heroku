@@ -7,7 +7,8 @@ const FRONT_BASE = (window.FRONT_BASE || "").replace(/\/$/, ""); // "/eco-ride" 
 const withBase = (p) => (FRONT_BASE ? `${FRONT_BASE}${p}` : p);
 
 // Création d'une route pour la page 404 (page introuvable)
-const route404 = new Route("404", "Page introuvable", withBase("/pages/404.html"), []);
+const route404 = new Route("404", "Page introuvable", "/eco-ride/pages/404.html", []);
+
 
 // Normalise le path pour matcher les urls de allRoutes (qui sont du style "/signin")
 const normalizePath = (pathname) => {
@@ -43,7 +44,8 @@ const redirectTo = (url) => window.location.replace(withBase(url));
 
 // Fonction pour charger le contenu de la page
 const LoadContentPage = async () => {
-  const path = normalizePath(window.location.pathname);
+ let path = window.location.pathname.replace("/eco-ride", "");
+if (path === "" || path === "/index.html") path = "/";
 
   const actualRoute = getRouteByUrl(path);
 
