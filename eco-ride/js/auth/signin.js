@@ -5,6 +5,7 @@ const FRONT_BASE = window.FRONT_BASE;
 
 // Le router appellera initSignin() automatiquement quand /signin est affichée
 export function initSignin() {
+  console.log("✅ initSignin lancé"); // juste pour vérifier
   const form = document.getElementById("form-connexion");
   const msg  = document.getElementById("signin-msg");
   if (!form) { console.warn("form-connexion introuvable"); return; }
