@@ -36,6 +36,11 @@ const getRouteByUrl = (url) => {
 const redirectTo = (url) => window.location.replace(withBase(url));
 
 const LoadContentPage = async () => {
+
+  if (FRONT_BASE && !location.pathname.startsWith(FRONT_BASE)) {
+  history.replaceState({}, "", FRONT_BASE + location.pathname);
+}
+
   let path = stripBase(window.location.pathname);
 path = path.replace(/\/index\.html$/, "/");
 if (path === "") path = "/";
