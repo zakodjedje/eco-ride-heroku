@@ -1,101 +1,90 @@
 import Route from "./Route.js";
 import { allRoutes, websiteName } from "./allRoutes.js";
 
-// Base front (ex: "/eco-ride" sur Heroku, "" en local)
+// Base front ("/eco-ride" sur Heroku, "" en local)
 const FRONT_BASE = (window.FRONT_BASE || "").replace(/\/$/, "");
-const withBase = (p) => (FRONT_BASE ? `${FRONT_BASE}${p}` : p);
+const withBase = (p) => (FRONT_BASE ? FRONT_BASE + p : p);
 
-// Ajoute FRONT_BASE seulement si besoin (pour éviter "/eco-ride/eco-ride/...")
+// Ajoute FRONT_BASE aux chemins "/pages/..." "/js/..."
 const addBase = (p) => {
-  if (!p) return p;
-  if (!FRONT_BASE) return p;
+  if (!p || !FRONT_BASE) return p;
   if (p.startsWith(FRONT_BASE)) return p;
-  if (p.startsWith("/")) return FRONT_BASE + p;
-  return p;
+  return p.startsWith("/") ? FRONT_BASE + p : p;
 };
 
-// Page 404
-const route404 = new Route("404", "Page introuvable", withBase("/pages/404.html"), []);
-
-// Normalise l'URL pour matcher allRoutes ("/signin", "/account", etc.)
+// Transforme "/eco-ride/signin" -> "/signin" (pour matcher allRoutes)
 const normalizePath = (pathname) => {
   let p = pathname;
-
-  if (FRONT_BASE && p.startsWith(FRONT_BASE)) {
-    p = p.slice(FRONT_BASE.length) || "/";
-  }
-
+  if (FRONT_BASE && p.startsWith(FRONT_BASE)) p = p.slice(FRONT_BASE.length) || "/";
   p = p.replace(/\/index\.html$/, "/");
   if (p === "") p = "/";
-
   return p;
 };
 
-const getRouteByUrl = (url) => {
-  for (const r of allRoutes) {
-    if (r.url === url) return r;
-  }
-  return route404;
+// Force l’URL à rester sous FRONT_BASE (ex: /signin -> /eco-ride/signin) sans recharger
+const canonicalizeUrl = () => {
+  if (!FRONT_BASE) return;
+  const wanted = withBase(normalizePath(location.pathname));
+  if (location.pathname !== wanted) history.replaceState({}, "", wanted);
 };
 
-const redirectTo = (url) => window.location.replace(withBase(url));
+// 404
+const route404 = new Route("404", "Page introuvable", withBase("/pages/404.html"), []);
 
-const LoadContentPage = async () => {
-  const path = normalizePath(window.location.pathname);
+const getRouteByUrl = (url) => allRoutes.find(r => r.url === url) || route404;
+
+const redirectTo = (url) => location.replace(withBase(url));
+
+async function LoadContentPage() {
+  canonicalizeUrl();
+
+  const path = normalizePath(location.pathname);
   const actualRoute = getRouteByUrl(path);
 
-  // droits d'accès
+  // Droits d'accès
   const roles = actualRoute.authorize || [];
-  if (roles.length > 0) {
+  if (roles.length) {
     if (roles.includes("disconnected")) {
       if (isConnected()) return redirectTo("/");
     } else {
-      const roleUser = getRole();
-      if (!roles.includes(roleUser)) return redirectTo("/");
+      if (!roles.includes(getRole())) return redirectTo("/");
     }
   }
 
-  // ✅ IMPORTANT: addBase sur le HTML
+  // HTML
   const htmlText = await fetch(addBase(actualRoute.pathHtml)).then(r => r.text());
   const doc = new DOMParser().parseFromString(htmlText, "text/html");
-  const content = doc.querySelector("main")?.innerHTML ?? doc.body.innerHTML;
-  document.getElementById("main-page").innerHTML = content;
+  document.getElementById("main-page").innerHTML =
+    doc.querySelector("main")?.innerHTML ?? doc.body.innerHTML;
 
-  // ✅ IMPORTANT: addBase sur le JS
+  // JS (on appelle les init si elles existent)
   if (actualRoute.pathJS) {
-    import(addBase(actualRoute.pathJS)).then((module) => {
-      if (actualRoute.url === "/covoiturage" && typeof module.initCovoiturage === "function") module.initCovoiturage();
-      if (actualRoute.url === "/account" && typeof module.initAccountPage === "function") module.initAccountPage();
-      if (actualRoute.url === "/signin" && typeof module.initSignin === "function") module.initSignin();
-      if (actualRoute.url === "/signup" && typeof module.initSignup === "function") module.initSignup();
-    });
+    const module = await import(addBase(actualRoute.pathJS));
+    module.initCovoiturage?.();
+    module.initAccountPage?.();
+    module.initSignin?.();
+    module.initSignup?.();
   }
 
   document.title = actualRoute.title + " - " + websiteName;
   showAndHideElementsForRoles();
-};
+}
 
-const routeEvent = (event) => {
-  event = event || window.event;
+// Clic sur liens internes (SPA)
+function routeEvent(event) {
+  const a = event.target.closest("a");
+  if (!a) return;
+
+  const href = a.getAttribute("href");
+  if (!href || href.startsWith("http") || href.startsWith("#") || href.startsWith("mailto:")) return;
+
   event.preventDefault();
-
-  const link = event.target.closest("a");
-  if (!link) return;
-
-  const href = link.getAttribute("href");
-  if (!href) return;
-
-  const newUrl = href.startsWith("http")
-    ? href
-    : href.startsWith(FRONT_BASE)
-      ? href
-      : withBase(href.startsWith("/") ? href : `/${href}`);
-
-  window.history.pushState({}, "", newUrl);
+  const p = href.startsWith("/") ? href : "/" + href;
+  history.pushState({}, "", withBase(p));
   LoadContentPage();
-};
+}
 
+document.addEventListener("click", routeEvent);
 window.onpopstate = LoadContentPage;
-window.route = routeEvent;
 
 LoadContentPage();
