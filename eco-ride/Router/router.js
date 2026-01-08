@@ -15,7 +15,7 @@ const addBase = (p) => {
 };
 
 // Page 404
-const route404 = new Route("404", "Page introuvable", withBase("/pages/404.html"), []);
+const route404 = new Route("404", "Page introuvable", addBase("/pages/404.html"), []);
 
 // Normalise l'URL pour matcher allRoutes ("/signin", "/account", etc.)
 const normalizePath = (pathname) => {
@@ -41,7 +41,10 @@ const getRouteByUrl = (url) => {
 const redirectTo = (url) => window.location.replace(withBase(url));
 
 const LoadContentPage = async () => {
-  const path = normalizePath(window.location.pathname);
+  let path = stripBase(window.location.pathname);
+path = path.replace(/\/index\.html$/, "/");
+if (path === "") path = "/";
+
   const actualRoute = getRouteByUrl(path);
 
   // droits d'accès
