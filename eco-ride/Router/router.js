@@ -18,18 +18,13 @@ const addBase = (p) => {
 const route404 = new Route("404", "Page introuvable", addBase("/pages/404.html"), []);
 
 // Normalise l'URL pour matcher allRoutes ("/signin", "/account", etc.)
-const normalizePath = (pathname) => {
-  let p = pathname;
-
-  if (FRONT_BASE && p.startsWith(FRONT_BASE)) {
-    p = p.slice(FRONT_BASE.length) || "/";
+const stripBase = (pathname) => {
+  if (FRONT_BASE && pathname.startsWith(FRONT_BASE)) {
+    return pathname.slice(FRONT_BASE.length) || "/";
   }
-
-  p = p.replace(/\/index\.html$/, "/");
-  if (p === "") p = "/";
-
-  return p;
+  return pathname;
 };
+
 
 const getRouteByUrl = (url) => {
   for (const r of allRoutes) {
