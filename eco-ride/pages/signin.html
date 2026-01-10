@@ -1,21 +1,29 @@
 <h1 class="text-center">Connexion</h1>
+
 <div class="container">
-<form id="form-connexion" method="post">
+  <form id="form-connexion" method="post">
     <div class="mb-3">
       <label for="EmailInput" class="form-label">Email</label>
-      <input type="email" class="form-control" id="EmailInput" placeholder="zzz@gmail.com" >
-      <div class="invalid-feedback">l'email et le mot de passe ne correspondent pas </div>
+      <input type="email" class="form-control" id="EmailInput" placeholder="zzz@gmail.com">
+      <div class="invalid-feedback">L'email et le mot de passe ne correspondent pas</div>
     </div>
+
     <div class="mb-3">
-      <label for="PasswordInput" class="form-label">mot de passe</label>
+      <label for="PasswordInput" class="form-label">Mot de passe</label>
       <input type="password" class="form-control" id="PasswordInput">
     </div>
+
     <div class="text-center">
-    <button type="submit" class="btn btn-primary"id ="signin-msg">Connexion</button>
+      <button type="submit" class="btn btn-primary" id="btnSignin">Connexion</button>
     </div>
+
+    <!-- ✅ Zone message -->
+    <div id="signin-msg" class="text-center my-2"></div>
+
     <br>
+
     <div class="text-center">
-        <a href="/signup"> Vous souhaitez crée un compte ? cliquer ici </a>
-        </div>
-  </form> 
+      <a href="/signup">Vous souhaitez créer un compte ? Cliquez ici</a>
+    </div>
+  </form>
 </div>
