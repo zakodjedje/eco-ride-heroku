@@ -40,7 +40,7 @@ export function initSignin() {
       const res = await fetch(`${API_BASE}/verify-user.php`, {
         method: "POST",
         credentials: "include",
-        body: new URLSearchParams({ email, password }) // ✅ simple pour PHP
+        body: JSON.stringify({ email, password })
       });
 
       const raw = await res.text(); // on lit en texte pour être robuste
