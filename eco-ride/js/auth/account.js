@@ -1,18 +1,30 @@
 // js/auth/account.js
 const API_BASE = "/eco-ride-back";
+
 import { initAddCarForm } from './addCar.js';
 import { initAddTripForm, loadUserVehicles } from './add-trip.js';
 
-export function initAccountPage() {
+export async function initAccountPage() {
   console.log('🔧 Initialisation de la page mon compte');
+
+  // ✅ 1) Vérifie la session AVANT
+  const res = await fetch(`${API_BASE}/session-user.php`, { credentials: "include" });
+  const session = await res.json();
+
+  if (!session.connected) {
+    location.href = "/eco-ride/signin";
+    return;
+  }
+
+  // ✅ 2) Init forms
   initAddCarForm();
   initAddTripForm();
 
-  // Charger la liste de véhicules dans le <select> via loadUserVehicles
+  // ✅ 3) Charger les véhicules dans le select
   loadUserVehicles();
 
-  // Charger et afficher les véhicules dans la section "mes véhicules"
- fetch(`${API_BASE}/get-user-cars.php`, {
+  // ✅ 4) Charger et afficher les véhicules dans la liste "mes véhicules"
+  fetch(`${API_BASE}/get-user-cars.php`, {
     credentials: 'include'
   })
     .then(response => response.json())
@@ -29,7 +41,9 @@ export function initAccountPage() {
 function populateUserVehiclesList(cars) {
   const container = document.querySelector('.list-group');
 
-  // Supprimer les anciennes entrées (sauf le titre "mes véhicules")
+  // ✅ sécurité si l’élément n’existe pas
+  if (!container) return;
+
   container.querySelectorAll('a.list-group-item').forEach(item => item.remove());
 
   if (Array.isArray(cars) && cars.length > 0) {
@@ -41,7 +55,6 @@ function populateUserVehiclesList(cars) {
       container.appendChild(item);
     });
   } else {
-    // Optionnel : afficher un message si l’utilisateur n’a pas de véhicule enregistré
     const item = document.createElement('p');
     item.className = 'text-muted';
     item.textContent = 'Aucun véhicule enregistré.';
