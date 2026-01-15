@@ -1,4 +1,5 @@
 // js/auth/account.js
+const API_BASE = "/eco-ride-back";
 import { initAddCarForm } from './addCar.js';
 import { initAddTripForm, loadUserVehicles } from './add-trip.js';
 
