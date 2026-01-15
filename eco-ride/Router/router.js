@@ -48,15 +48,29 @@ if (path === "") path = "/";
   const actualRoute = getRouteByUrl(path);
 
   // droits d'accès
-  const roles = actualRoute.authorize || [];
-  if (roles.length > 0) {
-    if (roles.includes("disconnected")) {
-      if (isConnected()) return redirectTo("/");
-    } else {
-      const roleUser = getRole();
-      if (!roles.includes(roleUser)) return redirectTo("/");
-    }
+const roles = actualRoute.authorize || [];
+
+if (roles.length > 0) {
+  const userCo = isConnected();     // basé sur ton cookie accesstoken
+  const roleUser = getRole();       // ex: admin / driver / user
+
+  // ✅ pages accessibles seulement si on est connecté
+  if (roles.includes("connected") && !userCo) {
+    return redirectTo("/signin");
   }
+
+  // ✅ pages accessibles seulement si on est déconnecté
+  if (roles.includes("disconnected") && userCo) {
+    return redirectTo("/");
+  }
+
+  // ✅ si tu veux limiter à des rôles (admin/employer/etc)
+  const onlyRoles = roles.filter(r => r !== "connected" && r !== "disconnected");
+  if (onlyRoles.length > 0 && !onlyRoles.includes(roleUser)) {
+    return redirectTo("/");
+  }
+}
+
 
   // ✅ IMPORTANT: addBase sur le HTML
   const htmlText = await fetch(addBase(actualRoute.pathHtml)).then(r => r.text());
