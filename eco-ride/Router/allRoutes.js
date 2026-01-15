@@ -5,7 +5,7 @@ export const allRoutes = [
     new Route("/selectcovoit", "Selection", "/pages/selectcovoit.html",[]),
     new Route("/signin", "connexion", "/pages/signin.html",[],"/js/auth/signin.js"),
     new Route("/signup", "inscription", "/pages/signup.html",[],"/js/auth/signup.js"),
-    new Route("/account", "mon compte", "/pages/account.html","/js/auth/account.js"),
+    new Route("/account", "mon compte", "/pages/account.html", ["connected"], "/js/auth/account.js"),
     new Route("/covoiturage", "covoiturage", "/pages/covoiturage.html",[],"/js/auth/covoiturage.js"),
     new Route("/detailCovoit", "detail", "/pages/detailCovoit.html",[],""),
     new Route("/mesCovoits", "Mes covoits", "/pages/mesCovoits.html",[]),
