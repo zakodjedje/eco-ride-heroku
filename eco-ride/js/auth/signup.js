@@ -118,6 +118,7 @@ function initInscriptionForm() {
 
     fetch(`${API_BASE}/add-user.php`, {
       method: "POST",
+      credentials: "include",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(userData)
     })
