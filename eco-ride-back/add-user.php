@@ -21,7 +21,7 @@ $input = json_decode(file_get_contents("php://input"), true);
 
 try {
     $stmt = $pdo->prepare("INSERT INTO `user` (username, firstname, email, password, role, note)
-                           VALUES (:username, :firstname, :email, :password, :role, :note, :back_role)");
+                           VALUES (:username, :firstname, :email, :password, :role, :back_role)");
 
     $stmt->execute([
         ':username' => $input['username'],
