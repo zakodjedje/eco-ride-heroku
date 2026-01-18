@@ -11,5 +11,10 @@
             "email": "zakodjedje@gmail.com"
         }
     ],
-    "require": {}
+    "require": {
+        "mongodb/mongodb": "^2.0",
+"ext-mongodb": "*"
+
+    }
+    
 }
