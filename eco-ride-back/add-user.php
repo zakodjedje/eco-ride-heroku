@@ -30,7 +30,7 @@ try {
         ':password' => password_hash($input['password'], PASSWORD_DEFAULT),
         ':role' => $input['role'],
        
-        ':back_role' => $input['none']
+        ':back_role' => 'none'
     ]);
 
     echo json_encode([
