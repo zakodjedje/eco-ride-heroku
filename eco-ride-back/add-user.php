@@ -20,8 +20,8 @@ $input = json_decode(file_get_contents("php://input"), true);
 
 
 try {
-    $stmt = $pdo->prepare("INSERT INTO `user` (username, firstname, email, password, role, note, back_role)
-                           VALUES (:username, :firstname, :email, :password, :role, :note, :back_role)");
+    $stmt = $pdo->prepare("INSERT INTO `user` (username, firstname, email, password, role,  back_role)
+                           VALUES (:username, :firstname, :email, :password, :role,  :back_role)");
 
     $stmt->execute([
         ':username' => $input['username'],
@@ -29,7 +29,7 @@ try {
         ':email' => $input['email'],
         ':password' => password_hash($input['password'], PASSWORD_DEFAULT),
         ':role' => $input['role'],
-        ':note' => $input['note'],
+       
         ':back_role' => $input['none']
     ]);
 
