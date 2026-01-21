@@ -37,9 +37,9 @@ try {
     $covoits[] = [
       "id" => (int)$r["id"],
       "title" => "Covoit #" . $r["id"],
-      "date" => $r["date_heure"],
-      "departure" => $r["departure"],
-      "arrival" => $r["arrival"],
+      "date_heure" => $r["date_heure"],
+      "depart" => $r["departure"],
+      "arrivee" => $r["arrival"],
       "status" => $r["status"] ?? null,
     ];
   }
