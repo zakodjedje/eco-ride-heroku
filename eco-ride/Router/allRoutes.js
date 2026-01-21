@@ -8,7 +8,7 @@ export const allRoutes = [
     new Route("/account", "mon compte", "/pages/account.html", ["connected"], "/js/auth/account.js"),
     new Route("/covoiturage", "covoiturage", "/pages/covoiturage.html",[],"/js/auth/covoiturage.js"),
     new Route("/detailCovoit", "detail", "/pages/detailCovoit.html",[],""),
-    new Route("/mesCovoits", "Mes covoits", "/pages/mesCovoits.html",[]),
+    new Route("/mesCovoits", "Mes covoits", "/pages/mesCovoits.html",[],"/js/auth/mescovoit.js"),
     new Route("/finTrajet", "fin de trajet", "/pages/finTrajet.html",[]),
     new Route("/avis", "les avis", "/pages/avis.html",[],"/js/auth/avis.js"),
     new Route("/avis-list", "la liste", "/pages/avis-list.html",[],"/js/auth/get-avis.js"),
