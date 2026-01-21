@@ -36,7 +36,7 @@ if ($trip_id <= 0 || $rating < 1 || $rating > 5) {
 try {
   require __DIR__ . "/../vendor/autoload.php";
 
-  $uri = getenv("MONGODB_URI");
+  $uri = trim(getenv("MONGODB_URI") ?? "");
   if (!$uri) throw new Exception("MONGODB_URI manquant");
 
   $client = new MongoDB\Client($uri);
