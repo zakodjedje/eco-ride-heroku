@@ -22,27 +22,41 @@ if (!isset($_SESSION["user"]["id"])) {
 
 require_once __DIR__ . "/connexion.php";
 
-// Récup JSON
-$input = json_decode(file_get_contents("php://input"), true) ?? [];
+// ✅ Récup FormData OU JSON
+$input = $_POST;
+if (empty($input)) {
+  $input = json_decode(file_get_contents("php://input"), true) ?? [];
+}
 
 $depart = trim($input["depart"] ?? "");
 $arrivee = trim($input["arrivee"] ?? "");
 $date_heure = trim($input["date_heure"] ?? "");
 $prix = $input["prix"] ?? null;
 
-$role = $input["role"] ?? "rider";          // rider / driver
-$status = "open";                           // open par défaut
-$car_id = $input["car_id"] ?? null;         // nullable
-$seats = $input["seats"] ?? null;           // nullable
-$desired_time = $input["desired_time"] ?? null; // nullable
+$role = $input["role"] ?? "rider";          
+$status = "open";                           
+$car_id = $input["car_id"] ?? null;         
+$seats = $input["seats"] ?? null;           
+$desired_time = $input["desired_time"] ?? null;
 
-if ($depart === "" || $arrivee === "" || $date_heure === "" || $prix === null) {
+// ✅ debug clair si manque
+$missing = [];
+if ($depart === "") $missing[] = "depart";
+if ($arrivee === "") $missing[] = "arrivee";
+if ($date_heure === "") $missing[] = "date_heure";
+if ($prix === null || $prix === "") $missing[] = "prix";
+
+if (!empty($missing)) {
   http_response_code(400);
-  echo json_encode(["success" => false, "message" => "Champs manquants"]);
+  echo json_encode([
+    "success" => false,
+    "message" => "Champs manquants : " . implode(", ", $missing),
+    "received" => $input
+  ]);
   exit;
 }
 
-// ✅ conversion date si besoin (ex: 2026-01-22T10:30 -> 2026-01-22 10:30:00)
+// ✅ conversion datetime-local -> mysql datetime
 if (strpos($date_heure, "T") !== false) {
   $date_heure = str_replace("T", " ", $date_heure) . ":00";
 }
