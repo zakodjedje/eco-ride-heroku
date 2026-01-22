@@ -97,7 +97,7 @@ export function initCovoiturage() {
         fd.append("depart", depart);
         fd.append("arrivee", arrivee);
         fd.append("date-heure", dateHeure);
-        
+
 const formData = new FormData(form);
 console.log("📦 FormData :", Object.fromEntries(formData.entries()));
 
@@ -108,6 +108,8 @@ console.log("📦 FormData :", Object.fromEntries(formData.entries()));
           body: fd
         });
         const data = await res.json();
+        console.log("STATUS:", res.status);
+console.log("BODY:", text);
 
 
         if (data.notConnected) {
