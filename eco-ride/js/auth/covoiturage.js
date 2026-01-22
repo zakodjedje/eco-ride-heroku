@@ -97,6 +97,9 @@ export function initCovoiturage() {
         fd.append("depart", depart);
         fd.append("arrivee", arrivee);
         fd.append("date-heure", dateHeure);
+const formData = new FormData(form);
+console.log("📦 FormData :", Object.fromEntries(formData.entries()));
+
 
         const res = await fetch(`${API_BASE}/add-trip.php`, {
           method: "POST",
