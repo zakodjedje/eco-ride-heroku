@@ -60,15 +60,21 @@ function makeCard(c) {
 }
 
 function getStatusText(status) {
-  // tu peux changer les mots si tu veux
   switch (status) {
+    case "open":
+      return { text: "ouvert", class: "text-primary" };
+
+    case "matched":
+      return { text: "en cours / matché", class: "text-warning" };
+
     case "cancelled":
       return { text: "course annulée", class: "text-danger" };
-    case "ongoing":
-      return { text: "en cours", class: "text-warning" };
+
     case "completed":
       return { text: "terminée", class: "text-success" };
+
     default:
       return null;
   }
 }
+
