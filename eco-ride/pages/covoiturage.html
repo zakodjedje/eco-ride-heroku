@@ -12,7 +12,7 @@
 
   <div class="mb-3">
     <label for="role" class="form-label">Rôle</label>
-    <select id="role" class="form-select">
+    <select id="role" name="role"class="form-select">
       <option value="user">User</option>
       
     </select>
@@ -24,30 +24,30 @@
   <form id="form-covoiturage">
     <div class="mb-3">
       <label for="PseudoInput" class="form-label">Départ</label>
-      <input type="text" class="form-control" id="PseudoInput" placeholder="Lieu de départ">
+      <input type="text" name="PseudoInput" class="form-control" id="PseudoInput" placeholder="Lieu de départ">
     </div>
 
     <div class="mb-3">
       <label for="arrivéInput" class="form-label">Arrivée</label>
-      <input type="text" class="form-control" id="arrivéInput" placeholder="Lieu d'arrivée">
+      <input type="text" name="arrivéInput"class="form-control" id="arrivéInput" placeholder="Lieu d'arrivée">
     </div>
 
     <div class="mb-3">
       <label for="dateInput" class="form-label">Date</label>
-      <input type="datetime-local" class="form-control" id="dateInput">
+      <input type="datetime-local"  name="dateInput" class="form-control" id="dateInput">
     </div>
 
     <!-- NOUVEAU : l'heure pour constituer 'date-heure' -->
     <div class="mb-3">
       <label for="timeInput" class="form-label">Heure</label>
-      <input type="time" class="form-control" id="timeInput">
+      <input type="time" name="timeInput" class="form-control" id="timeInput">
     </div>
 
     <div class="text-center d-flex gap-2 justify-content-center">
       <button type="submit" class="btn btn-primary">Rechercher</button>
 
       <!-- NOUVEAU : publier une demande rider -->
-      <button type="button" id="btn-publier-demande" class="btn btn-success">
+      <button type="button" id="btn-publier-demande" name="btn-publier-demande" class="btn btn-success">
         Publier ma demande
       </button>
     </div>
