@@ -82,7 +82,7 @@ const btnPublish = document.getElementById("btn-publier-demande");
   const arrivee = document.getElementById("arrivéInput").value.trim();
   const date = document.getElementById("dateInput").value;
   const timeEl = document.getElementById("timeInput");
-  const prixRaw = document.getElementById("prixInput").value.trim();
+  const prix = document.getElementById("prixInput").value.trim();
   const time = timeEl ? timeEl.value : "";
   const dateHeure = makeDateHeure(date, time);
 
