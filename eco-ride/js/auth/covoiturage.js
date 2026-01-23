@@ -82,6 +82,7 @@ const btnPublish = document.getElementById("btn-publier-demande");
   const arrivee = document.getElementById("arrivéInput").value.trim();
   const date = document.getElementById("dateInput").value;
   const timeEl = document.getElementById("timeInput");
+  const prixRaw = document.getElementById("prixInput").value.trim();
   const time = timeEl ? timeEl.value : "";
   const dateHeure = makeDateHeure(date, time);
 
@@ -98,7 +99,7 @@ const btnPublish = document.getElementById("btn-publier-demande");
     fd.append("depart", depart);
     fd.append("arrivee", arrivee);
     fd.append("date_heure", dateHeure); // ✅ BON NOM
-    fd.append("prix", "0");             // ✅ OBLIGATOIRE (au moins 0)
+    fd.append("prix", prix);             // ✅ OBLIGATOIRE (au moins 0)
 
     console.log("📦 Envoi trip :", Object.fromEntries(fd.entries()));
 
