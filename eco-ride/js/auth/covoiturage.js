@@ -74,62 +74,67 @@ export function initCovoiturage() {
   });
 
   // --- PUBLICATION DEMANDE RIDER ---
-  const btnPublish = document.getElementById("btn-publier-demande");
-  if (btnPublish) {
-    btnPublish.addEventListener("click", async () => {
-      const depart = document.getElementById("PseudoInput").value.trim();
-      const arrivee = document.getElementById("arrivéInput").value.trim();
-      const date = document.getElementById("dateInput").value; // yyyy-mm-dd
-      const timeEl = document.getElementById("timeInput");
-      const time = timeEl ? timeEl.value : "";                 // HH:MM
-      const dateHeure = makeDateHeure(date, time);             // "YYYY-MM-DD HH:MM:00"
+ btnPublish.addEventListener("click", async (e) => {
+  e.preventDefault(); // ✅ évite que le form submit en même temps
 
-      if (!depart || !arrivee || !dateHeure) {
-        if (msg) msg.textContent = "❌ Remplis départ, arrivée, date et heure.";
-        return;
-      }
+  const depart = document.getElementById("PseudoInput").value.trim();
+  const arrivee = document.getElementById("arrivéInput").value.trim();
+  const date = document.getElementById("dateInput").value;
+  const timeEl = document.getElementById("timeInput");
+  const time = timeEl ? timeEl.value : "";
+  const dateHeure = makeDateHeure(date, time);
 
-      if (msg) msg.textContent = "Envoi…";
-
-      try {
-        const fd = new FormData();
-        fd.append("role", "rider");
-        fd.append("depart", depart);
-        fd.append("arrivee", arrivee);
-        fd.append("date-heure", dateHeure);
-
-const formData = new FormData(form);
-console.log("📦 FormData :", Object.fromEntries(formData.entries()));
-
-
-        const res = await fetch(`${API_BASE}/add-trip.php`, {
-          method: "POST",
-          credentials: "include",
-          body: fd
-        });
-        const data = await res.json();
-        console.log("STATUS:", res.status);
-console.log("BODY:", text);
-
-
-        if (data.notConnected) {
-  window.location.href = data.redirect || "/signin"; 
-  return;}
-
-
-        if (!data.success) {
-          if (msg) msg.textContent = "❌ " + (data.message || data.error || "Erreur");
-          return;
-        }
-
-        if (msg) msg.textContent = "✅ Demande publiée (trip_id " + (data.trip_id || "?") + ")";
-        form.reset();
-      } catch (err) {
-        console.error(err);
-        if (msg) msg.textContent = "❌ Erreur réseau";
-      }
-    });
+  if (!depart || !arrivee || !dateHeure) {
+    if (msg) msg.textContent = "❌ Remplis départ, arrivée, date et heure.";
+    return;
   }
+
+  if (msg) msg.textContent = "Envoi…";
+
+  try {
+    const fd = new FormData();
+    fd.append("role", "rider");
+    fd.append("depart", depart);
+    fd.append("arrivee", arrivee);
+    fd.append("date_heure", dateHeure); // ✅ BON NOM
+    fd.append("prix", "0");             // ✅ OBLIGATOIRE (au moins 0)
+
+    console.log("📦 Envoi trip :", Object.fromEntries(fd.entries()));
+
+    const res = await fetch(`${API_BASE}/add-trip.php`, {
+      method: "POST",
+      credentials: "include",
+      body: fd
+    });
+
+    const data = await res.json().catch(() => null);
+    console.log("STATUS:", res.status);
+    console.log("BODY:", data);
+
+    if (!res.ok) {
+      if (msg) msg.textContent = "❌ " + (data?.message || "Erreur " + res.status);
+      return;
+    }
+
+    if (data.notConnected) {
+      window.location.href = data.redirect || "/signin";
+      return;
+    }
+
+    if (!data.success) {
+      if (msg) msg.textContent = "❌ " + (data.message || data.error || "Erreur");
+      return;
+    }
+
+    if (msg) msg.textContent = "✅ Demande publiée (trip_id " + (data.trip_id || "?") + ")";
+    form.reset();
+
+  } catch (err) {
+    console.error(err);
+    if (msg) msg.textContent = "❌ Erreur réseau";
+  }
+});
+
 
   function makeDateHeure(date, time) {
     if (!date || !time) return "";
