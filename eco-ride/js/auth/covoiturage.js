@@ -74,6 +74,7 @@ export function initCovoiturage() {
   });
 
   // --- PUBLICATION DEMANDE RIDER ---
+const btnPublish = document.getElementById("btn-publier-demande");
  btnPublish.addEventListener("click", async (e) => {
   e.preventDefault(); // ✅ évite que le form submit en même temps
 
