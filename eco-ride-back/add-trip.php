@@ -56,10 +56,14 @@ if (!empty($missing)) {
   exit;
 }
 
-// ✅ conversion datetime-local -> mysql datetime
-if (strpos($date_heure, "T") !== false) {
-  $date_heure = str_replace("T", " ", $date_heure) . ":00";
+// ✅ conversion simple en format MySQL
+$date_heure = str_replace("T", " ", $date_heure);
+
+// si on a "YYYY-MM-DD HH:MM" on ajoute les secondes
+if (strlen($date_heure) === 16) {
+  $date_heure .= ":00";
 }
+
 
 try {
   $sql = "INSERT INTO trip (depart, arrivee, date_heure, prix, car_id, user_id, role, status, seats, desired_time)
