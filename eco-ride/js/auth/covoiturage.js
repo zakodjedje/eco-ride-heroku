@@ -77,7 +77,7 @@ export function initCovoiturage() {
 const btnPublish = document.getElementById("btn-publier-demande");
  btnPublish.addEventListener("click", async (e) => {
   e.preventDefault(); // ✅ évite que le form submit en même temps
-
+  const role = document.getElementById("role").value;
   const depart = document.getElementById("PseudoInput").value.trim();
   const arrivee = document.getElementById("arrivéInput").value.trim();
   const date = document.getElementById("dateInput").value;
@@ -95,7 +95,7 @@ const btnPublish = document.getElementById("btn-publier-demande");
 
   try {
     const fd = new FormData();
-    fd.append("role", "rider");
+    fd.append("role", role);
     fd.append("depart", depart);
     fd.append("arrivee", arrivee);
     fd.append("date_heure", dateHeure); // ✅ BON NOM
