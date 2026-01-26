@@ -94,6 +94,10 @@ const btnPublish = document.getElementById("btn-publier-demande");
   if (msg) msg.textContent = "Envoi…";
 
   try {
+const role = document.getElementById("role").value;
+console.log("✅ ROLE choisi au clic :", role);
+
+
     const fd = new FormData();
     fd.append("role", role);
     fd.append("depart", depart);
