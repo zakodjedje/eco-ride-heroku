@@ -80,10 +80,8 @@ const btnPublish = document.getElementById("btn-publier-demande");
   const role = document.getElementById("role").value;
   const depart = document.getElementById("PseudoInput").value.trim();
   const arrivee = document.getElementById("arrivéInput").value.trim();
-  const date = document.getElementById("dateInput").value;
-  const timeEl = document.getElementById("timeInput");
+  const date = document.getElementById("dateInput").value; 
   const prix = document.getElementById("prixInput").value.trim();
-  const time = timeEl ? timeEl.value : "";
   const dateHeure = makeDateHeure(date, time);
 
   if (!depart || !arrivee || !dateHeure) {

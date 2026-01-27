@@ -63,7 +63,6 @@ $date_heure = str_replace("T", " ", $date_heure);
 if (strlen($date_heure) === 16) {
   $date_heure .= ":00";
 }
-error_log("date_heure reçue = " . $date_heure);
 
 
 try {
