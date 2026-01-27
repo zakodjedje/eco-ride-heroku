@@ -82,7 +82,7 @@ const btnPublish = document.getElementById("btn-publier-demande");
   const arrivee = document.getElementById("arrivéInput").value.trim();
   const date = document.getElementById("dateInput").value; 
   const prix = document.getElementById("prixInput").value.trim();
-  const dateHeure = makeDateHeure(date, time);
+  const dateHeure = date ? (date.replace("T", " ") + ":00") : "";
 
   if (!depart || !arrivee || !dateHeure) {
     if (msg) msg.textContent = "❌ Remplis départ, arrivée, date et heure.";
