@@ -4,31 +4,33 @@ export async function initMesCovoitPage() {
   console.log("🚗 Page Mes covoit chargée");
 
   const container = document.getElementById("mes-covoits-list");
+  if (!container) return;
+
   container.innerHTML = "Chargement...";
 
   try {
-    const res = await fetch(`${API_BASE}/get-my-covoits.php`, {
+    const res = await fetch(`${API_BASE}/get-my-reservations.php`, {
       method: "GET",
       credentials: "include",
     });
 
     const data = await res.json();
-    console.log("📦 get-my-covoits:", data);
+    console.log("📦 get-my-reservations:", data);
 
-    if (!data.success) {
-      container.innerHTML = `<p class="text-danger">${data.message || data.error}</p>`;
+    if (!res.ok || !data.success) {
+      container.innerHTML = `<p class="text-danger">${data.message || data.error || "Erreur"}</p>`;
       return;
     }
 
-    const covoits = data.covoits || [];
-    if (covoits.length === 0) {
+    const items = Array.isArray(data.items) ? data.items : [];
+    if (items.length === 0) {
       container.innerHTML = `<p class="text-muted">Aucun covoiturage pour le moment.</p>`;
       return;
     }
 
     container.innerHTML = "";
-    covoits.forEach((c) => {
-      container.insertAdjacentHTML("beforeend", makeCard(c));
+    items.forEach((r) => {
+      container.insertAdjacentHTML("beforeend", makeCard(r));
     });
 
   } catch (err) {
@@ -37,23 +39,33 @@ export async function initMesCovoitPage() {
   }
 }
 
-function makeCard(c) {
-  const statusText = getStatusText(c.status);
+function makeCard(r) {
+  const statusText = getStatusText(r.status);
+
+  // bouton actions uniquement si je suis driver et pending
+  const actions = (r.is_driver && r.status === "pending")
+    ? `
+      <div class="mt-2 d-flex gap-2">
+        <button class="btn btn-success btn-accept" data-id="${r.reservation_id}">Accepter</button>
+        <button class="btn btn-danger btn-refuse" data-id="${r.reservation_id}">Refuser</button>
+      </div>
+    `
+    : "";
 
   return `
-  <div class="card" style="width: 18rem;">
+  <div class="card mb-3">
     <div class="card-body">
-      <h5 class="card-title">${c.title || "Mon covoit"}</h5>
+      <h5 class="card-title">Trajet ${r.driver_depart} → ${r.driver_arrivee}</h5>
 
       <p class="card-text">
-        ${c.date || ""} <br>
-        départ : ${c.departure || ""} <br>
-        arrivé : ${c.arrival || ""}
+        Date : ${r.driver_date}<br>
+        Prix : ${r.driver_prix} €<br>
+        Réf : ${r.trip_ref}
       </p>
 
-      <a href="#" class="btn btn-primary">details</a>
-
       ${statusText ? `<p class="mt-2 ${statusText.class}">${statusText.text}</p>` : ""}
+
+      ${actions}
     </div>
   </div>
   `;
@@ -61,20 +73,17 @@ function makeCard(c) {
 
 function getStatusText(status) {
   switch (status) {
-    case "open":
-      return { text: "ouvert", class: "text-primary" };
-
-    case "matched":
-      return { text: "en cours / matché", class: "text-warning" };
-
-    case "cancelled":
-      return { text: "course annulée", class: "text-danger" };
-
+    case "pending":
+      return { text: "en attente", class: "text-warning" };
+    case "accepted":
+      return { text: "acceptée", class: "text-success" };
+    case "ongoing":
+      return { text: "en cours", class: "text-primary" };
     case "completed":
       return { text: "terminée", class: "text-success" };
-
+    case "cancelled":
+      return { text: "annulée", class: "text-danger" };
     default:
       return null;
   }
 }
-
