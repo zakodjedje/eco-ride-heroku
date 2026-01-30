@@ -53,6 +53,9 @@ export function initCovoiturage() {
       console.log("STATUS:", res.status);
       console.log("BODY:", data);
 
+console.log("matched value =", data?.matched, "type =", typeof data?.matched);
+
+
       // 1) erreurs HTTP d'abord
       if (!res.ok) {
         if (msg) msg.textContent = "❌ " + (data?.message || "Erreur " + res.status);
