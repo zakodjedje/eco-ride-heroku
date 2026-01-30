@@ -75,18 +75,17 @@ console.log("matched value =", data?.matched, "type =", typeof data?.matched);
       }
 
       // 4) affichage final (match ou pas)
-      if (data.matched) {
-        
-          msg.textContent = "✅ Match trouvé ! Redirection…";
-        setTimeout(() => {
-        window.location.hash = "#/mesCovoits";
-        }, 1200);
-        return;
-      } else {
-        if (msg) msg.textContent = "✅ Demande publiée.";
-      }
+if (data.matched) {
+  if (msg) msg.textContent = "✅ Match trouvé ! Redirection…";
+  setTimeout(() => {
+    window.location.href = "/eco-ride/mesCovoits";
+  }, 1200);
+  form.reset();
+  return;
+}
 
-      form.reset();
+if (msg) msg.textContent = "✅ Demande publiée.";
+form.reset();
 
     } catch (err) {
       console.error(err);
