@@ -1,4 +1,12 @@
 const API_BASE = (window.API_BASE || "/eco-ride-back").replace(/\/$/, "");
+export async function initMesCovoits() {
+  return initMesCovoitPage();
+}
+
+// (optionnel mais utile si ton router attend initMesCovoitsPage)
+export async function initMesCovoitsPage() {
+  return initMesCovoitPage();
+}
 
 export async function initMesCovoitPage() {
   console.log("🚗 Page Mes covoit chargée");
