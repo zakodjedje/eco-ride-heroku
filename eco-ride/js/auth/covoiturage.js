@@ -73,9 +73,14 @@ export function initCovoiturage() {
 
       // 4) affichage final (match ou pas)
       if (data.matched) {
-        if (msg) msg.textContent = "✅ Match trouvé ! Réservation créée.";
+        
+          msg.textContent = "✅ Match trouvé ! Redirection…";
+        setTimeout(() => {
+        window.location.hash = "#/mesCovoits";
+        }, 1200);
+        return;
       } else {
-        if (msg) msg.textContent = "✅ Demande publiée. Aucun match pour le moment.";
+        if (msg) msg.textContent = "✅ Demande publiée.";
       }
 
       form.reset();
