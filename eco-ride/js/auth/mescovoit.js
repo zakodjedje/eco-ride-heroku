@@ -2,7 +2,7 @@ console.log("📌 mescovoit.js chargé");
 
 const API_BASE = (window.API_BASE || "/eco-ride-back").replace(/\/$/, "");
 
-export async function initMesCovoitPage() {
+export async function initMesCovoits() {
   console.log("🚗 Page Mes covoit chargée");
 
   const container = document.getElementById("mes-covoits-list");
@@ -89,24 +89,3 @@ function getStatusText(status) {
       return null;
   }
 }
-let __mesCovoitStarted = false;
-
-function autoInitMesCovoits() {
-  if (__mesCovoitStarted) return;
-  const el = document.getElementById("mes-covoits-list");
-  if (!el) return;
-
-  __mesCovoitStarted = true;
-  initMesCovoitPage();
-}
-
-// tente tout de suite
-autoInitMesCovoits();
-
-// puis retente un peu (le temps que le router injecte le HTML)
-let tries = 0;
-const t = setInterval(() => {
-  tries++;
-  autoInitMesCovoits();
-  if (__mesCovoitStarted || tries > 30) clearInterval(t);
-}, 100);
