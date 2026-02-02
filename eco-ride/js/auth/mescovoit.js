@@ -89,3 +89,11 @@ function getStatusText(status) {
       return null;
   }
 }
+// ✅ Aliases : comme ça le Router trouvera l'init peu importe le nom qu'il cherche
+export function initMesCovoits() {
+  return initMesCovoitPage();
+}
+
+export function initMesCovoitsPage() {
+  return initMesCovoitPage();
+}
