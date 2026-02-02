@@ -88,7 +88,6 @@ if (roles.length > 0) {
       if ((actualRoute.url || "").toLowerCase() === "/mescovoits" && typeof module.initMesCovoitPage === "function") {
   module.initMesCovoitPage();
 }
-}
 
     });
   }
