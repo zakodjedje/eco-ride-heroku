@@ -89,11 +89,24 @@ function getStatusText(status) {
       return null;
   }
 }
-// ✅ Aliases : comme ça le Router trouvera l'init peu importe le nom qu'il cherche
-export function initMesCovoits() {
-  return initMesCovoitPage();
+let __mesCovoitStarted = false;
+
+function autoInitMesCovoits() {
+  if (__mesCovoitStarted) return;
+  const el = document.getElementById("mes-covoits-list");
+  if (!el) return;
+
+  __mesCovoitStarted = true;
+  initMesCovoitPage();
 }
 
-export function initMesCovoitsPage() {
-  return initMesCovoitPage();
-}
+// tente tout de suite
+autoInitMesCovoits();
+
+// puis retente un peu (le temps que le router injecte le HTML)
+let tries = 0;
+const t = setInterval(() => {
+  tries++;
+  autoInitMesCovoits();
+  if (__mesCovoitStarted || tries > 30) clearInterval(t);
+}, 100);
