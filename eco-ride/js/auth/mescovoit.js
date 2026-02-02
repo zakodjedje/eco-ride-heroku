@@ -10,6 +10,42 @@ export async function initMesCovoitPage() {
 
   container.innerHTML = "Chargement...";
 
+// après container.innerHTML = ""; + items.forEach(...)
+container.onclick = async (e) => {
+  const acceptBtn = e.target.closest(".btn-accept");
+  const refuseBtn = e.target.closest(".btn-refuse");
+  if (!acceptBtn && !refuseBtn) return;
+
+  const reservationId = Number((acceptBtn || refuseBtn).dataset.id);
+  const status = acceptBtn ? "accepted" : "cancelled";
+
+  try {
+    const res2 = await fetch(`${API_BASE}/update-reservation-status.php`, {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ reservation_id: reservationId, status }),
+    });
+
+    const data2 = await res2.json().catch(() => null);
+    console.log("✅ update reservation:", res2.status, data2);
+
+    if (!res2.ok || !data2?.success) {
+      alert("Erreur: " + (data2?.message || res2.status));
+      return;
+    }
+
+    // ✅ le plus simple : recharger la liste
+    initMesCovoitPage();
+
+  } catch (err) {
+    console.error(err);
+    alert("Erreur réseau");
+  }
+};
+
+
+
   try {
     const res = await fetch(`${API_BASE}/get-my-reservations.php`, {
       method: "GET",
