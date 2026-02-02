@@ -85,7 +85,9 @@ if (roles.length > 0) {
       if (actualRoute.url === "/account" && typeof module.initAccountPage === "function") module.initAccountPage();
       if (actualRoute.url === "/signin" && typeof module.initSignin === "function") module.initSignin();
       if (actualRoute.url === "/signup" && typeof module.initSignup === "function") module.initSignup();
-      if (actualRoute.url === "/mescovoits" && typeof module.initMesCovoitPage === "function") {module.initMesCovoitPage();
+      if ((actualRoute.url || "").toLowerCase() === "/mescovoits" && typeof module.initMesCovoitPage === "function") {
+  module.initMesCovoitPage();
+}
 }
 
     });
