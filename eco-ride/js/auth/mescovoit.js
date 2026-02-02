@@ -2,7 +2,7 @@ console.log("📌 mescovoit.js chargé");
 
 const API_BASE = (window.API_BASE || "/eco-ride-back").replace(/\/$/, "");
 
-export async function initMesCovoits() {
+export async function initmescovoits() {
   console.log("🚗 Page Mes covoit chargée");
 
   const container = document.getElementById("mes-covoits-list");
