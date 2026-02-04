@@ -11,7 +11,7 @@ $allowedOrigins = [
   'http://127.0.0.1:8001',
 ];
 
-$frontOrigin = getenv('FRONT_ORIGIN'); // ex: https://ton-front.herokuapp.com
+$frontOrigin = getenv('FRONT_ORIGIN'); 
 if ($frontOrigin) $allowedOrigins[] = $frontOrigin;
 
 if ($origin && in_array($origin, $allowedOrigins, true)) {
