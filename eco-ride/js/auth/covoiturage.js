@@ -41,7 +41,7 @@ export function initCovoiturage() {
       fd.append("date_heure", dateHeure);
       fd.append("prix", prix);
 
-      console.log("📦 Envoi trip :", Object.fromEntries(fd.entries()));
+      console.log(" Envoi trip :", Object.fromEntries(fd.entries()));
 
       const res = await fetch(`${API_BASE}/add-trip.php`, {
         method: "POST",

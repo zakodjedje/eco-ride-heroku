@@ -11,7 +11,7 @@ $allowedOrigins = [
   'http://127.0.0.1:8001',
 ];
 
-$frontOrigin = getenv('FRONT_ORIGIN'); 
+$frontOrigin = getenv('FRONT_ORIGIN'); // ex: https://ton-front.herokuapp.com
 if ($frontOrigin) $allowedOrigins[] = $frontOrigin;
 
 if ($origin && in_array($origin, $allowedOrigins, true)) {
@@ -37,7 +37,7 @@ if (!isset($_SESSION["user"]["id"])) {
 
 require_once __DIR__ . "/connexion.php";
 
-// ✅ Récup FormData OU JSON
+// Récup FormData OU JSON
 $input = $_POST;
 if (empty($input)) {
   $input = json_decode(file_get_contents("php://input"), true) ?? [];
@@ -55,10 +55,10 @@ $car_id = $input["car_id"] ?? null;
 $seats = $input["seats"] ?? null;
 $desired_time = $input["desired_time"] ?? null;
 
-// ✅ role propre
+//  role
 if ($role !== "rider" && $role !== "driver") $role = "rider";
 
-// ✅ debug clair si manque
+//  si manque
 $missing = [];
 if ($depart === "") $missing[] = "depart";
 if ($arrivee === "") $missing[] = "arrivee";
@@ -75,7 +75,7 @@ if (!empty($missing)) {
   exit;
 }
 
-// ✅ conversion simple en format MySQL
+
 $date_heure = str_replace("T", " ", $date_heure);
 if (strlen($date_heure) === 16) { // "YYYY-MM-DD HH:MM"
   $date_heure .= ":00";
@@ -84,9 +84,7 @@ if (strlen($date_heure) === 16) { // "YYYY-MM-DD HH:MM"
 $myUserId = (int)$_SESSION["user"]["id"];
 
 try {
-  /* =======================
-     1) INSERT TRIP
-     ======================= */
+  /*  1) INSERT TRIP*/
   $sql = "INSERT INTO trip (depart, arrivee, date_heure, prix, car_id, user_id, role, status, seats, desired_time)
           VALUES (:depart, :arrivee, :date_heure, :prix, :car_id, :user_id, :role, :status, :seats, :desired_time)";
 
@@ -171,7 +169,7 @@ try {
     . '-' . base_convert((string)$driverTripId, 10, 36)
     . '-' . substr(bin2hex(random_bytes(2)), 0, 4);
 
-  // Créer reservation
+  
   $stmtRes = $pdo->prepare("
     INSERT INTO reservation (trip_ref, rider_trip_id, driver_trip_id, status)
     VALUES (:ref, :r, :d, 'pending')
